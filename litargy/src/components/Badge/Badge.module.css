@@ -1,0 +1,55 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-1);
+  height: var(--size-control-1);
+  min-width: var(--size-control-1);
+  padding: 0 var(--space-2);
+  border-radius: var(--corner-radius-3);
+  border: var(--border-width-2) solid var(--comp-border);
+  background-color: var(--comp-soft);
+  color: var(--comp-text);
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.badge:hover {
+  background-color: var(--comp-glow);
+  border-color: var(--comp-border-hover);
+}
+
+.iconOnly {
+  width: var(--size-control-1);
+  height: var(--size-control-1);
+  padding: 0;
+}
+
+.badge.primary {
+  background-color: var(--comp-bg);
+  border-color: transparent;
+  color: var(--comp-contrast);
+  --comp-text: var(--comp-contrast);
+  font-weight: var(--font-weight-semibold);
+}
+
+.badge.primary:hover {
+  background-color: var(--comp-bg-hover);
+  border-color: transparent;
+  color: var(--comp-contrast-hover);
+  --comp-text: var(--comp-contrast-hover);
+}
+
+.ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--comp-text);
+}
+
+.ghost:hover {
+  background-color: var(--comp-soft);
+  border-color: var(--comp-border);
+}

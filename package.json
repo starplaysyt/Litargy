@@ -1,0 +1,14 @@
+{
+  "name": "litargy-workspace",
+  "private": true,
+  "workspaces": [
+    "litargy",
+    "demo"
+  ],
+  "scripts": {
+    "build:lib": "pnpm --workspace=litargy run build",
+    "dev:demo": "pnpm --workspace=demo run dev",
+    "build:demo": "pnpm --workspace=demo run build",
+    "build": "pnpm run build:lib && npm run build:demo"
+  }
+}

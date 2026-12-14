@@ -1,0 +1,25 @@
+.paragraph {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.ws-normal {
+  white-space: normal;
+}
+
+.ws-pre-line {
+  white-space: pre-line;
+}
+
+.ws-pre-wrap {
+  white-space: pre-wrap;
+}
+
+.clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

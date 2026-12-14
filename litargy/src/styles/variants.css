@@ -1,0 +1,179 @@
+.variant-primary {
+  --comp-bg: var(--color-accent);
+  --comp-bg-hover: var(--color-accent-hover);
+  --comp-bg-active: var(--color-accent-active);
+  --comp-soft: var(--color-accent-soft);
+  --comp-glow: var(--color-accent-glow);
+  --comp-surface: var(--color-panel);
+  --comp-surface-2: var(--color-panel-2);
+  --comp-surface-3: var(--color-panel-3);
+  --comp-surface-elevated: var(--color-surface-elevated);
+  --comp-surface-hover: var(--color-surface-hover);
+  --comp-surface-text: var(--color-text);
+  --comp-text: var(--color-accent);
+  --comp-text-muted: var(--color-text-muted);
+  --comp-text-dim: var(--color-text-dim);
+  --comp-contrast: var(--color-accent-contrast);
+  --comp-contrast-hover: var(--color-accent-contrast-hover);
+  --comp-selection-bg: var(--color-accent);
+  --comp-selection-bg-hover: var(--color-accent-hover);
+  --comp-selection-text: var(--color-accent-contrast);
+  --comp-border: var(--color-accent-border);
+  --comp-border-hover: var(--color-accent-border-hover);
+  --comp-border-focus: var(--color-accent);
+  --comp-divider: var(--color-border);
+  --comp-disabled-bg: var(--color-disabled-bg);
+  --comp-disabled-text: var(--color-disabled-text);
+  --comp-disabled-border: var(--color-disabled-border);
+  --comp-shadow-glow: 0 0 1.2rem var(--color-accent-glow);
+}
+
+.variant-secondary {
+  --comp-bg: var(--color-secondary);
+  --comp-bg-hover: var(--color-secondary-hover);
+  --comp-bg-active: var(--color-secondary-active);
+  --comp-soft: var(--color-secondary-soft);
+  --comp-glow: var(--color-secondary-glow);
+  --comp-surface: var(--color-panel);
+  --comp-surface-2: var(--color-panel-2);
+  --comp-surface-3: var(--color-panel-3);
+  --comp-surface-elevated: var(--color-surface-elevated);
+  --comp-surface-hover: var(--color-surface-hover);
+  --comp-surface-text: var(--color-text);
+  --comp-text: var(--color-text);
+  --comp-text-muted: var(--color-text-muted);
+  --comp-text-dim: var(--color-text-dim);
+  --comp-contrast: var(--color-secondary-contrast);
+  --comp-contrast-hover: var(--color-secondary-contrast-hover);
+  --comp-selection-bg: var(--color-accent);
+  --comp-selection-bg-hover: var(--color-accent-hover);
+  --comp-selection-text: var(--color-accent-contrast);
+  --comp-border: var(--color-secondary-border);
+  --comp-border-hover: var(--color-secondary-border-hover);
+  --comp-border-focus: var(--color-border-focus);
+  --comp-divider: var(--color-border);
+  --comp-disabled-bg: var(--color-disabled-bg);
+  --comp-disabled-text: var(--color-disabled-text);
+  --comp-disabled-border: var(--color-disabled-border);
+  --comp-shadow-glow: 0 0 1.2rem var(--color-secondary-glow);
+}
+
+.variant-danger {
+  --comp-bg: var(--color-danger);
+  --comp-bg-hover: var(--color-danger-hover);
+  --comp-bg-active: var(--color-danger-active);
+  --comp-soft: var(--color-danger-soft);
+  --comp-glow: var(--color-danger-glow);
+  --comp-surface: var(--color-panel);
+  --comp-surface-2: var(--color-panel-2);
+  --comp-surface-3: var(--color-panel-3);
+  --comp-surface-elevated: var(--color-surface-elevated);
+  --comp-surface-hover: var(--color-surface-hover);
+  --comp-surface-text: var(--color-text);
+  --comp-text: var(--color-danger);
+  --comp-text-muted: var(--color-text-muted);
+  --comp-text-dim: var(--color-text-dim);
+  --comp-contrast: var(--color-danger-contrast);
+  --comp-contrast-hover: var(--color-danger-contrast-hover);
+  --comp-selection-bg: var(--color-danger);
+  --comp-selection-bg-hover: var(--color-danger-hover);
+  --comp-selection-text: var(--color-danger-contrast);
+  --comp-border: var(--color-danger-border);
+  --comp-border-hover: var(--color-danger-border-hover);
+  --comp-border-focus: var(--color-danger);
+  --comp-divider: var(--color-border);
+  --comp-disabled-bg: var(--color-disabled-bg);
+  --comp-disabled-text: var(--color-disabled-text);
+  --comp-disabled-border: var(--color-disabled-border);
+  --comp-shadow-glow: 0 0 1.2rem var(--color-danger-glow);
+}
+
+.variant-warning {
+  --comp-bg: var(--color-warning);
+  --comp-bg-hover: var(--color-warning-hover);
+  --comp-bg-active: var(--color-warning-active);
+  --comp-soft: var(--color-warning-soft);
+  --comp-glow: var(--color-warning-glow);
+  --comp-surface: var(--color-panel);
+  --comp-surface-2: var(--color-panel-2);
+  --comp-surface-3: var(--color-panel-3);
+  --comp-surface-elevated: var(--color-surface-elevated);
+  --comp-surface-hover: var(--color-surface-hover);
+  --comp-surface-text: var(--color-text);
+  --comp-text: var(--color-warning);
+  --comp-text-muted: var(--color-text-muted);
+  --comp-text-dim: var(--color-text-dim);
+  --comp-contrast: var(--color-warning-contrast);
+  --comp-contrast-hover: var(--color-warning-contrast-hover);
+  --comp-selection-bg: var(--color-warning);
+  --comp-selection-bg-hover: var(--color-warning-hover);
+  --comp-selection-text: var(--color-warning-contrast);
+  --comp-border: var(--color-warning-border);
+  --comp-border-hover: var(--color-warning-border-hover);
+  --comp-border-focus: var(--color-warning);
+  --comp-divider: var(--color-border);
+  --comp-disabled-bg: var(--color-disabled-bg);
+  --comp-disabled-text: var(--color-disabled-text);
+  --comp-disabled-border: var(--color-disabled-border);
+  --comp-shadow-glow: 0 0 1.2rem var(--color-warning-glow);
+}
+
+.variant-info {
+  --comp-bg: var(--color-info);
+  --comp-bg-hover: var(--color-info-hover);
+  --comp-bg-active: var(--color-info-active);
+  --comp-soft: var(--color-info-soft);
+  --comp-glow: var(--color-info-glow);
+  --comp-surface: var(--color-panel);
+  --comp-surface-2: var(--color-panel-2);
+  --comp-surface-3: var(--color-panel-3);
+  --comp-surface-elevated: var(--color-surface-elevated);
+  --comp-surface-hover: var(--color-surface-hover);
+  --comp-surface-text: var(--color-text);
+  --comp-text: var(--color-info);
+  --comp-text-muted: var(--color-text-muted);
+  --comp-text-dim: var(--color-text-dim);
+  --comp-contrast: var(--color-info-contrast);
+  --comp-contrast-hover: var(--color-info-contrast-hover);
+  --comp-selection-bg: var(--color-info);
+  --comp-selection-bg-hover: var(--color-info-hover);
+  --comp-selection-text: var(--color-info-contrast);
+  --comp-border: var(--color-info-border);
+  --comp-border-hover: var(--color-info-border-hover);
+  --comp-border-focus: var(--color-info);
+  --comp-divider: var(--color-border);
+  --comp-disabled-bg: var(--color-disabled-bg);
+  --comp-disabled-text: var(--color-disabled-text);
+  --comp-disabled-border: var(--color-disabled-border);
+  --comp-shadow-glow: 0 0 1.2rem var(--color-info-glow);
+}
+
+.variant-success {
+  --comp-bg: var(--color-success);
+  --comp-bg-hover: var(--color-success-hover);
+  --comp-bg-active: var(--color-success-active);
+  --comp-soft: var(--color-success-soft);
+  --comp-glow: var(--color-success-glow);
+  --comp-surface: var(--color-panel);
+  --comp-surface-2: var(--color-panel-2);
+  --comp-surface-3: var(--color-panel-3);
+  --comp-surface-elevated: var(--color-surface-elevated);
+  --comp-surface-hover: var(--color-surface-hover);
+  --comp-surface-text: var(--color-text);
+  --comp-text: var(--color-success);
+  --comp-text-muted: var(--color-text-muted);
+  --comp-text-dim: var(--color-text-dim);
+  --comp-contrast: var(--color-success-contrast);
+  --comp-contrast-hover: var(--color-success-contrast-hover);
+  --comp-selection-bg: var(--color-success);
+  --comp-selection-bg-hover: var(--color-success-hover);
+  --comp-selection-text: var(--color-success-contrast);
+  --comp-border: var(--color-success-border);
+  --comp-border-hover: var(--color-success-border-hover);
+  --comp-border-focus: var(--color-success);
+  --comp-divider: var(--color-border);
+  --comp-disabled-bg: var(--color-disabled-bg);
+  --comp-disabled-text: var(--color-disabled-text);
+  --comp-disabled-border: var(--color-disabled-border);
+  --comp-shadow-glow: 0 0 1.2rem var(--color-success-glow);
+}

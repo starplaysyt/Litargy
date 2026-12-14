@@ -1,0 +1,14 @@
+.root {
+  width: 100%;
+}
+
+.stack {
+  display: grid;
+  gap: var(--gap-3);
+}
+
+.channelGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-2);
+}

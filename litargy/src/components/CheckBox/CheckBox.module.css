@@ -1,0 +1,185 @@
+.wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-2);
+  cursor: pointer;
+  user-select: none;
+  color: var(--comp-surface-text);
+  vertical-align: middle;
+}
+
+.withText {
+  align-items: flex-start;
+}
+
+.labelLeft {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+
+.fullWidth {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.withText .control {
+  margin-top: 0.1rem;
+}
+
+.nativeInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--border-width-2) solid var(--comp-border);
+  background-color: var(--comp-surface-2);
+  color: var(--comp-selection-text);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.size-1 .box {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 0.45rem;
+}
+
+.size-2 .box {
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 0.5rem;
+}
+
+.size-3 .box {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: var(--corner-radius-3);
+}
+
+.wrapper:hover:not(.disabled):not(.readOnly) .box {
+  border-color: var(--comp-border-focus);
+}
+
+.nativeInput:focus-visible + .box {
+  border-color: var(--comp-border-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+.wrapper:active:not(.disabled):not(.readOnly) .box {
+  transform: translateY(var(--press-offset));
+}
+
+.boxActive {
+  background-color: var(--comp-selection-bg);
+  border-color: var(--comp-selection-bg);
+  color: var(--comp-selection-text);
+  --comp-text: var(--comp-selection-text);
+}
+
+.wrapper:hover:not(.disabled):not(.readOnly) .boxActive {
+  background-color: var(--comp-selection-bg-hover);
+  border-color: var(--comp-selection-bg-hover);
+}
+
+.checkIcon {
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.size-1 .checkIcon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.dash {
+  border-radius: 0.1rem;
+  background-color: var(--comp-selection-text);
+}
+
+.size-1 .dash {
+  width: 0.7rem;
+  height: 0.2rem;
+}
+
+.size-2 .dash {
+  width: 0.8rem;
+  height: 0.2rem;
+}
+
+.size-3 .dash {
+  width: 1.0rem;
+  height: 0.2rem;
+}
+
+.textGroup {
+  display: grid;
+  gap: var(--gap-half);
+  min-width: 0;
+}
+
+.labelText {
+  color: var(--comp-surface-text);
+  line-height: 1.4;
+}
+
+.descriptionText {
+  color: var(--comp-text-muted);
+}
+
+.readOnly {
+  cursor: default;
+}
+
+.readOnly .box {
+  background-color: var(--comp-surface);
+}
+
+.readOnly .boxActive {
+  background-color: var(--comp-selection-bg);
+  opacity: 0.8;
+}
+
+.disabled {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
+}
+
+.disabled .box {
+  background-color: var(--comp-disabled-bg);
+  border-color: var(--comp-disabled-border);
+}
+
+.disabled .boxActive {
+  background-color: var(--comp-disabled-border);
+  border-color: var(--comp-disabled-border);
+  --comp-text: var(--comp-disabled-text);
+}
+
+.disabled .dash {
+  background-color: var(--comp-disabled-text);
+}
+
+.disabled .labelText,
+.disabled .descriptionText {
+  color: var(--comp-disabled-text);
+}

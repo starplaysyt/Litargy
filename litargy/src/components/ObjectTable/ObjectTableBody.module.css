@@ -1,0 +1,143 @@
+.body {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.scrollArea {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--comp-border-hover) transparent;
+}
+
+.canvas {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.headRow {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  align-items: center;
+  min-height: 4.0rem;
+  background-color: var(--comp-surface);
+  border-bottom: var(--border-width-2) solid var(--comp-divider);
+}
+
+.headCell {
+  padding: var(--space-2) var(--space-3);
+  font: var(--font-small);
+  font-weight: var(--font-weight-semibold);
+  color: var(--comp-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dataRow {
+  display: grid;
+  align-items: center;
+  min-height: 4.4rem;
+  border-bottom: var(--border-width-2) solid var(--comp-divider);
+  transition: background-color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.dataRowInteractive {
+  cursor: pointer;
+}
+
+.dataRow:hover {
+  background-color: var(--comp-surface-hover);
+}
+
+.dataRowSelected {
+  background-color: var(--comp-soft);
+}
+
+.dataRowSelected:hover {
+  background-color: var(--comp-glow);
+}
+
+.dataRowDimmed {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.dataCell {
+  padding: var(--space-2) var(--space-3);
+  font: var(--font-base);
+  color: var(--comp-surface-text);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+}
+
+.checkCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-2);
+}
+
+.stateBox {
+  flex: 1;
+  min-height: 14rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-3);
+  padding: var(--space-5);
+}
+
+.loadingOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.loadingPill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--corner-radius-2);
+  background-color: var(--comp-surface-elevated);
+  border: var(--border-width-2) solid var(--comp-border);
+  box-shadow: var(--shadow-1);
+}
+
+.spinner {
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: var(--corner-radius-full);
+  border: 0.15rem solid var(--comp-selection-bg);
+  border-top-color: transparent;
+  animation: object-table-spin 0.7s linear infinite;
+}
+
+@keyframes object-table-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

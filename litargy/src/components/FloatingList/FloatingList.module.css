@@ -1,0 +1,71 @@
+.list {
+  display: grid;
+  gap: var(--gap-1);
+  padding: var(--space-1);
+  background-color: var(--comp-surface-2);
+  border: var(--border-width-2) solid var(--comp-border);
+  border-radius: var(--corner-radius-2);
+  box-shadow: var(--shadow-2);
+  overflow-y: auto;
+}
+
+.stateBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-2);
+  padding: var(--space-3);
+}
+
+.spinner {
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: var(--corner-radius-full);
+  border: 0.15rem solid var(--comp-text);
+  border-top-color: transparent;
+  transition: opacity var(--transition-normal), border-color var(--transition-normal);
+  animation: litargy-list-spin 0.7s linear infinite;
+}
+
+@keyframes litargy-list-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.errorBox {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--corner-radius-3);
+  background-color: var(--comp-soft);
+  color: var(--comp-text);
+}
+
+.item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-2);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width-2) solid transparent;
+  border-radius: var(--corner-radius-3);
+  background-color: transparent;
+  color: var(--comp-surface-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.item:hover {
+  background-color: var(--comp-soft);
+  border-color: var(--comp-border);
+}
+
+.itemSelected {
+  background-color: var(--comp-glow);
+  border-color: var(--comp-border-hover);
+  color: var(--comp-text);
+}

@@ -1,0 +1,237 @@
+.page {
+  padding-top: var(--space-4);
+  display: grid;
+  gap: var(--gap-4);
+}
+
+.section {
+  display: grid;
+  gap: var(--gap-3);
+  padding: var(--space-4);
+  background-color: var(--color-panel);
+  border: var(--border-width-2) solid var(--color-border);
+  border-radius: var(--corner-radius-1);
+}
+
+.sectionTitle {
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+  gap: var(--gap-2);
+}
+
+.swatchCard {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-2);
+  padding: var(--space-2);
+  background-color: var(--color-panel-2);
+  border: var(--border-width-2) solid var(--color-border);
+  border-radius: var(--corner-radius-2);
+}
+
+.swatch {
+  width: 3.2rem;
+  height: 3.2rem;
+  flex-shrink: 0;
+  border-radius: var(--corner-radius-3);
+  border: var(--border-width-2) solid var(--color-border-hover);
+}
+
+.swatchInfo {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.tokenName {
+  word-break: break-all;
+}
+
+.paletteGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
+  gap: var(--gap-3);
+}
+
+.paletteCard {
+  display: grid;
+  gap: var(--gap-2);
+  padding: var(--space-3);
+  background-color: var(--color-panel-2);
+  border: var(--border-width-2) solid var(--color-border);
+  border-radius: var(--corner-radius-2);
+}
+
+.paletteRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-2);
+}
+
+.paletteChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-2);
+}
+
+.miniSwatch {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--corner-radius-3);
+  border: var(--border-width-2) solid var(--color-border-hover);
+  flex-shrink: 0;
+}
+
+.variantCard {
+  display: grid;
+  gap: var(--gap-2);
+  padding: var(--space-3);
+  background-color: var(--comp-surface-2);
+  border: var(--border-width-2) solid var(--comp-border);
+  border-radius: var(--corner-radius-2);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.variantCard:hover {
+  border-color: var(--comp-border-hover);
+  box-shadow: var(--comp-shadow-glow);
+}
+
+.variantPreviewRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-2);
+}
+
+.filledPill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-1);
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--comp-bg);
+  color: var(--comp-contrast);
+  --comp-text: var(--comp-contrast);
+  border: var(--border-width-2) solid transparent;
+  border-radius: var(--corner-radius-3);
+  transition: background-color var(--transition-fast);
+}
+
+.filledPill:hover {
+  background-color: var(--comp-bg-hover);
+}
+
+.softPill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-1);
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--comp-soft);
+  color: var(--comp-text);
+  border: var(--border-width-2) solid var(--comp-border);
+  border-radius: var(--corner-radius-3);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.softPill:hover {
+  background-color: var(--comp-glow);
+  border-color: var(--comp-border-hover);
+}
+
+.ghostPill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-1);
+  padding: var(--space-1) var(--space-2);
+  background-color: transparent;
+  color: var(--comp-text);
+  border: var(--border-width-2) solid transparent;
+  border-radius: var(--corner-radius-3);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.ghostPill:hover {
+  background-color: var(--comp-soft);
+  border-color: var(--comp-border);
+}
+
+.geometryGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-3);
+}
+
+.geometryItem {
+  display: grid;
+  justify-items: center;
+  gap: var(--gap-1);
+  padding: var(--space-2);
+  background-color: var(--color-panel-2);
+  border: var(--border-width-2) solid var(--color-border);
+  border-radius: var(--corner-radius-2);
+}
+
+.radiusBox {
+  width: 6.4rem;
+  height: 4rem;
+  background-color: var(--color-panel-3);
+  border: var(--border-width-2) solid var(--color-accent-border);
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: 16rem 1fr 6rem;
+  align-items: center;
+  gap: var(--gap-2);
+}
+
+.bar {
+  height: 1.2rem;
+  background-color: var(--color-accent);
+  border-radius: var(--corner-radius-3);
+}
+
+.effectBox {
+  display: grid;
+  gap: var(--gap-1);
+  padding: var(--space-3);
+  background-color: var(--color-panel-2);
+  border: var(--border-width-2) solid var(--color-border);
+  border-radius: var(--corner-radius-2);
+}
+
+.blurDemo {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-3);
+  border-radius: var(--corner-radius-2);
+  border: var(--border-width-2) solid var(--color-border);
+  background: linear-gradient(135deg, var(--color-accent-soft), var(--color-info-soft));
+}
+
+.blurLayer {
+  padding: var(--space-2);
+  border-radius: var(--corner-radius-3);
+  background-color: var(--color-overlay);
+  backdrop-filter: blur(var(--blur-overlay));
+}
+
+.motionBox {
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-panel-3);
+  border: var(--border-width-2) solid var(--color-border);
+  border-radius: var(--corner-radius-2);
+  transition: transform var(--transition-normal), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  cursor: pointer;
+}
+
+.motionBox:hover {
+  transform: translateY(-0.2rem);
+  border-color: var(--color-accent-border);
+  box-shadow: var(--shadow-glow-accent);
+}

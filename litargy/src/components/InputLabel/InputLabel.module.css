@@ -1,0 +1,28 @@
+.wrapper {
+  display: grid;
+  gap: var(--gap-1);
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-2);
+}
+
+.labelText {
+  color: var(--comp-text-dim);
+}
+
+.tag {
+  color: var(--comp-text);
+}
+
+.tagReadonly {
+  color: var(--comp-text-dim);
+}
+
+.error {
+  color: var(--comp-text);
+}

@@ -1,0 +1,66 @@
+.text {
+  margin: 0;
+  color: var(--comp-text, var(--color-text));
+  transition: all var(--transition-normal);
+}
+
+.size-small {
+  font: var(--font-small);
+}
+
+.size-base {
+  font: var(--font-base);
+}
+
+.size-md {
+  font: var(--font-md);
+}
+
+.size-lg {
+  font: var(--font-lg);
+}
+
+.size-xl {
+  font: var(--font-xl);
+}
+
+.size-2xl {
+  font: var(--font-2xl);
+}
+
+.dim {
+  color: var(--comp-text-dim, var(--color-text-dim));
+}
+
+.weight-normal {
+  font-weight: 400;
+}
+
+.weight-semibold {
+  font-weight: var(--font-weight-semibold);
+}
+
+.weight-bold {
+  font-weight: var(--font-weight-bold);
+}
+
+.uppercase {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.align-left {
+  text-align: left;
+}
+
+.align-center {
+  text-align: center;
+}
+
+.align-right {
+  text-align: right;
+}
+
+.align-justify {
+  text-align: justify;
+}

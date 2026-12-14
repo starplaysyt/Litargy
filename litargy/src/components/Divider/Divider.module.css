@@ -1,0 +1,31 @@
+.horizontal {
+  width: 100%;
+  height: var(--border-width-2);
+  background-color: var(--comp-border);
+  flex-shrink: 0;
+}
+
+.vertical {
+  width: var(--border-width-2);
+  align-self: stretch;
+  min-height: var(--space-4);
+  background-color: var(--comp-border);
+  flex-shrink: 0;
+}
+
+.labeled {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-3);
+}
+
+.line {
+  flex: 1;
+  height: var(--border-width-2);
+  background-color: var(--comp-border);
+}
+
+.label {
+  flex: 0 1 auto;
+}
