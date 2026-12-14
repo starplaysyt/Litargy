@@ -276,3 +276,13 @@ export type {
   TextWhiteSpace
 } from "./types/typography";
 export type { Variant } from "./types/variant";
+export { HotkeyScope } from "./components/HotkeyScope/HotkeyScope";
+export type { HotkeyScopeProps } from "./components/HotkeyScope/HotkeyScope";
+export { useHotkeys } from "./hooks/useHotkeys";
+export type { HotkeyOptions } from "./hooks/useHotkeys";
+export { HotkeyBindingsProvider } from "./components/HotkeyBindings/HotkeyBindingsProvider";
+export type { HotkeyBindingsProviderProps } from "./components/HotkeyBindings/HotkeyBindingsProvider";
+export type { HotkeyBindings, HotkeyBindingsContextValue } from "./components/HotkeyBindings/HotkeyBindingsContext";
+export { useHotkeyBindings } from "./hooks/useHotkeyBindings";
+export { KeyListener } from "./components/KeyListener/KeyListener";
+export type { KeyListenerProps } from "./components/KeyListener/KeyListener";

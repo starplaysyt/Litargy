@@ -2,7 +2,7 @@
 
 ## 1. Purpose & Responsibility (Single Responsibility)
 The Modal module provides a portaled, accessible dialog overlay (`Modal`) composed of three optional structural parts (`ModalHeader`, `ModalBody`, `ModalFooter`), paired with a lightweight state controller (`useModal`) and shared `ModalContext`.
-- **`Modal`**: Owns portal rendering to `document.body`, backdrop blur, body scroll locking, stacked `Escape` key handling, `canClose` enforcement for user-initiated dismissal, `onOpen`/`onClose` transition callbacks, size constraints, and `ModalContext`.
+- **`Modal`**: Moves focus on open to the first focusable element inside the first isolated HotkeyScope when present (otherwise inside the dialog), or to that container if none exists, and restores the previously focused element on close. It does not trap focus. Owns portal rendering to `document.body`, backdrop blur, body scroll locking, stacked `Escape` key handling, `canClose` enforcement for user-initiated dismissal, `onOpen`/`onClose` transition callbacks, size constraints, and `ModalContext`.
 - **`ModalHeader`**: Owns header presentation (optional icon badge with `iconVariant`, required `title`, optional `subtitle`, and context-aware close button hidden when `canClose === false`).
 - **`ModalBody`**: Owns the scrollable content container, resetting surface tokens to `secondary` by default so nested inputs and buttons keep neutral borders even when `Modal` uses a semantic variant.
 - **`ModalFooter`**: Owns bottom action layout (`align`: `"start" | "center" | "end" | "between"`) and optional `"ESC close"` / custom hint.
