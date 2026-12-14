@@ -30,6 +30,7 @@ import { ComboBoxPage } from "./pages/ComboBoxPage";
 import { ContainersPage } from "./pages/ContainersPage";
 import { DateTimePage } from "./pages/DateTimePage";
 import { InputsPage } from "./pages/InputsPage";
+import { HotkeysPage } from "./pages/HotkeysPage";
 import { LayoutsPage } from "./pages/LayoutsPage";
 import { ModalsPage } from "./pages/ModalsPage";
 import { AdminDemoPage, NavigationPage, NavigationSubPage } from "./pages/NavigationPage";
@@ -329,6 +330,15 @@ const initialNavigationNodes: NavigationRouteNode[] = defineNavigation([
     group: "Structure",
     placement: "both",
     element: withScrollPage(<ModalsPage />)
+  },
+  {
+    id: "hotkeys",
+    label: "Hotkeys",
+    to: "/hotkeys",
+    icon: "menu",
+    group: "Structure",
+    placement: "both",
+    element: withScrollPage(<HotkeysPage />)
   },
   {
     id: "tables",

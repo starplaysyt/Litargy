@@ -60,6 +60,18 @@ export const Modal = ({
   const wasOpenRef = useRef(false);
   const closedViaDelegateRef = useRef(false);
   const pointerDownOnBackdropRef = useRef(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isOpen || typeof document === "undefined") return;
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const container = dialog.querySelector<HTMLElement>('[data-hotkey-isolated="true"]') ?? dialog;
+    const focusable = container.querySelector<HTMLElement>('button:not([disabled]), [href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+    (focusable ?? container).focus();
+    return () => { if (previous?.isConnected) previous.focus(); };
+  }, [isOpen]);
 
   const forceClose = useCallback(() => {
     if (!isOpen) return;
@@ -155,6 +167,8 @@ export const Modal = ({
         }}
       >
         <div
+          ref={dialogRef}
+          tabIndex={-1}
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
