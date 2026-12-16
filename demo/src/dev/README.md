@@ -1,70 +1,22 @@
-This directory contains utility files which enable some visual features of the
-[React Buddy](https://plugins.jetbrains.com/plugin/17467-react-buddy/) plugin.
-Files in the directory should be committed to source control.
+# React Buddy previews
 
-React Buddy palettes describe reusable components and building blocks. `React Palette` tool window becomes available
-when an editor with React components is active. You can drag and drop items from the tool window to the code editor or
-JSX Outline. Alternatively, you can insert components from the palette using code generation action (`alt+insert` /
-`⌘ N`).
+This directory configures React Buddy for the Litargy monorepo demo. The IDE toolbox is already a demo dependency; no additional palette package or configuration changes are required.
 
-Add components to the palette using `Add to React Palette` intention or via palette editor (look for the corresponding
-link in `palette.tsx`). There are some ready-to-use palettes for popular React libraries which are published as npm
-packages and can be added as a dependency:
+## Run
 
-```jsx
-import AntdPalette from "@react-buddy/palette-antd";
-import ReactIntlPalette from "@react-buddy/palette-react-intl";
+1. Build the library first: `npm --workspace=litargy run build`. The demo imports the public API and global styles from `litargy/dist`.
+2. Start the demo: `npm --workspace=demo run dev`. Open the project in an IDE with the React Buddy plugin and connect its preview to the running demo server.
+3. Open a registered component in React Buddy, or use its React Palette to choose a category and variant. Each public component, exported internal component, and exported demo page has a `ComponentPreview` path and palette entry.
 
-export const PaletteTree = () => (
-  <Palette>
-    <AntdPalette/> 
-    <ReactIntlPalette/>
-    <Category name="App templates">
-      <Component name="Card">
-        <Variant name="Loading">
-          <Card title="Card title">
-            <Skeleton loading={true} avatar active>
-                Card content
-            </Skeleton>
-          </Card>
-        </Variant>
-      </Component>
-      <Component name="Form">
-        <Variant proto={FormTemplate}/>
-      </Component>
-    </Category>
-  </Palette>
-)
-```
+For browser-only inspection while the Vite dev server is running, use `/?reactBuddy=1#/Button`, `/?reactBuddy=1#/TablesPage`, or `/?reactBuddy=1#/REACT_BUDDY_PALETTE/Actions%20and%20feedback/Button/DEFAULT_VARIANT`. The query flag is honored only by the Vite development server. React Buddy's own IDE dev-mode flag continues to work without it. This manual path is for viewing; it does not replace the IDE plugin's editor integration.
 
-React Buddy explicitly registers any previewed component in the `previews.tsx` file so that you can specify required
-props.
+## Structure and maintenance
 
-```jsx
-<ComponentPreview path="/Page">
-    <Page title={'Hello'}/>
-</ComponentPreview>
-```
+- `previews.tsx` registers one explicit, unique `ComponentPreview` per supported component and supplies the shared layout, navigation and hotkey providers. The normal demo entry already supplies the router, theme, fonts and icon registration.
+- `palette.tsx` groups explicit palette entries and variants by responsibility. Basic entries contain real components and sample props; context-dependent entries include the necessary parent or fixture. The interactive color variants use stateful examples.
+- `fixtures.tsx` contains local sample data, stateful examples and table/provider/reference hosts. Table examples use local in-memory data; they do not call a backend.
+- `useInitial.ts` reports immediate successful initialization and does not request credentials or remote services.
 
-You can add some global initialization logic for the preview mode in `useInitital.ts`,
-e.g. implicitly obtain user session:
+Public components are imported from `litargy`; component files exported from a source module but not the public entry point are previewed separately using monorepo-relative imports. These source-only entries and templates involving `PreviewTable`, `PreviewTableData`, `PreviewSourceTable`, or `PreviewInputRefs` are demo fixtures: adapt their imports, data and providers when inserting code into another application. Components that are private to a module are shown through their owning component or demo page; they are not exported solely for React Buddy. Hooks, contexts and codec functions are not standalone visual components and do not receive standalone previews.
 
-```typescript
-export const useInitial: () => InitialHookStatus = () => {
-    const [loading, setLoading] = useState<boolean>(false);
-    const [error, setError] = useState<boolean>(false);
-
-    useEffect(() => {
-        setLoading(true);
-        async function login() {
-            const response = await loginRequest(DEV_LOGIN, DEV_PASSWORD);
-            if (response?.status !== 200) {
-                setError(true);
-            }
-            setLoading(false);
-        }
-        login();
-    }, []);
-    return { loading, error };
-};
-```
+When adding or changing a component, update its preview and palette entry together with realistic required props. Preserve explicit `ComponentPreview`, `Category`, `Component` and `Variant` JSX so the IDE can discover them. Components requiring routing, modal or table context must be placed in the corresponding host. Verify with the library build, `npm --workspace=demo run build`, and the IDE or manual browser preview. The production build lazily loads preview code only when React Buddy dev mode is active.
