@@ -5,6 +5,8 @@
 - **State 1 (`full`, `> 1024px`):** Always expanded (`width="24rem"`), toggle hidden.
 - **State 2 (`compact`, `769px..1024px`):** Occupies a fixed `6rem` layout slot (no content jump) and floats as an overlay popup (`6rem -> 24rem`) above a blurred backdrop when opened via `SidebarToggle`; closing returns it to `6rem`.
 - **State 3 (`hidden`, `<= 768px`):** Hidden inline; opens exclusively via `SidebarToggle` in `TopBar` as a full-width (`24rem`) blurred modal drawer (`SidebarDrawerContext`), closing back to hidden via `SidebarToggle`, backdrop, `Escape`, or navigation.
+Automatic responsive mode can be capped through `LayoutProvider maxAutoSidebarMode`; see `SYS_Layouts`. This cap does not limit the expanded overlay width or explicit mode overrides.
+
 It is intentionally decoupled from `AppShell` so users can either configure it directly or replace it via `AppShell`'s `sidebar` slot with a custom sidebar implementation.
 
 ## 2. Decomposition Map

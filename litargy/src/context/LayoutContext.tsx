@@ -36,6 +36,7 @@ export type LayoutProviderProps = {
   children: ReactNode;
   defaultPreset?: LayoutPreset;
   defaultSidebarMode?: SidebarResponsiveMode | "auto";
+  maxAutoSidebarMode?: SidebarResponsiveMode;
   defaultSidebarCollapsed?: boolean;
   defaultPageTitle?: string;
 };
@@ -54,6 +55,7 @@ export const LayoutProvider = ({
   children,
   defaultPreset = "top-nav",
   defaultSidebarMode = "auto",
+  maxAutoSidebarMode = "full",
   defaultSidebarCollapsed = true,
   defaultPageTitle
 }: LayoutProviderProps) => {
@@ -74,8 +76,11 @@ export const LayoutProvider = ({
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  const autoSidebarMode: SidebarResponsiveMode =
+    maxAutoSidebarMode === "hidden" ? "hidden" :
+    maxAutoSidebarMode === "compact" && viewportMode === "full" ? "compact" : viewportMode;
   const sidebarMode: SidebarResponsiveMode =
-    sidebarModeOverride === "auto" ? viewportMode : sidebarModeOverride;
+    sidebarModeOverride === "auto" ? autoSidebarMode : sidebarModeOverride;
 
   useEffect(() => {
     setSidebarOverlayOpen(false);

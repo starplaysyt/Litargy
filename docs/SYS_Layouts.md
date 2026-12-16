@@ -34,6 +34,7 @@ export type NavGroupConfig = {
   items: NavItemConfig[];
 };
 ```
+- **Maximum automatic sidebar mode:** `LayoutProvider` accepts `maxAutoSidebarMode?: "full" | "compact" | "hidden"` (default `"full"`). This caps only automatic viewport-based resolution in the order `hidden < compact < full`. For example, `maxAutoSidebarMode="compact"` resolves to `hidden` at <=768px and `compact` above that; the compact rail can still expand as an overlay. `maxAutoSidebarMode="hidden"` always resolves to the hidden drawer in auto mode. Explicit `defaultSidebarMode` or `setSidebarModeOverride` values other than `"auto"` bypass the cap. Changing the prop updates the resolved mode; changing resolved mode closes an open overlay. Viewport breakpoints refer to the browser window, not a nested shell's container.
 - **Z-index layering (`theme.css`):** `TopBar` sticky uses `--z-sticky` (`200`); `AppShell` sidebar backdrop uses `calc(var(--z-sticky) + 10)` and sidebar overlay/drawer uses `calc(var(--z-sticky) + 11)` so `Modal` (`--z-modal`, `300`) always renders above the sidebar.
 - **Non-Scrollable SPA Viewport Default (`scrollMode="none"`):** `AppShell` and layout presets default to `scrollMode="none"` (`--app-shell-height: 100dvh`, `--app-shell-overflow: hidden`, `<main>` `overflow: hidden`, `flex: 1; min-height: 0` on `.pageContent` and `PageContainer`). Pages fill 100% of parent height and wrap scrollable regions in `ScrollableContainer` explicitly (or opt into `scrollMode="outlet" | "page"`).
 - **Page Transitions:** Route changes animate `<Outlet />` via `pageTransition` (`"fade-slide"` default `200ms`, `"fade"`, or `"none"`).
@@ -44,6 +45,14 @@ export type NavGroupConfig = {
 1. Wrap `<Routes>` in `<LayoutProvider>` when switching layout presets across pages or sharing layout state at the root.
 2. Mount a layout shell (`AppShell`, `TopNavLayout`, `SidebarLayout`, or `MinimalLayout`) as the `element` of a parent React Router `<Route>` so child routes automatically render into `<Outlet />`.
 3. To plug a custom sidebar module into `AppShell` or `SidebarLayout`, pass it via the `sidebar` prop and read `useLayout()` (`sidebarCollapsed`, `toggleSidebar`, `closeMobileSidebar`) inside the custom sidebar.
+
+```tsx
+<LayoutProvider maxAutoSidebarMode="compact">
+  <AppShell header={<TopBar showMenuButton />} sidebar={<Sidebar items={items} />}>
+    {children}
+  </AppShell>
+</LayoutProvider>
+```
 
 ## 5. Dependencies
 - **External:** `react`, `react-router-dom`, `clsx`.

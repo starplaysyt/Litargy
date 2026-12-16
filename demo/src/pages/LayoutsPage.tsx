@@ -61,6 +61,26 @@ const variants: Variant[] = [
   "success"
 ];
 
+const CappedSidebarPreview = () => {
+  const { sidebarMode, sidebarModeOverride, setSidebarModeOverride } = useLayout();
+  return <Stack gap="2">
+    <Stack direction="row" wrap gap="2" align="center">
+      <Badge text={`Resolved: ${sidebarMode}`} variant="info" />
+      {(["auto", "full", "compact", "hidden"] as const).map((mode) => <Button key={mode} text={mode} size="1"
+        kind={sidebarModeOverride === mode ? "primary" : "default"} onClick={() => setSidebarModeOverride(mode)} />)}
+    </Stack>
+    <Panel surface="2" padding="0" radius="2" overflow="hidden">
+      <div style={{ height: "28rem", display: "flex", flexDirection: "column" }}>
+        <AppShell className="embedded-shell" scrollMode="page" pageTransition="none"
+          header={<TopBar title="Capped Sidebar" showMenuButton sticky={false} />}
+          sidebar={<Sidebar items={sampleNavItems} header="Navigation" />}>
+          <div style={{ padding: "var(--space-4)" }}><Paragraph size="small">Resize the browser: auto is capped at compact, while narrow screens use the hidden drawer. Manual overrides bypass the cap.</Paragraph></div>
+        </AppShell>
+      </div>
+    </Panel>
+  </Stack>;
+};
+
 /** Showcase page demonstrating SYS_Layouts, useLayout() state controls, AppShell custom sidebar slots, TopBar, Sidebar, and NavItem. */
 export const LayoutsPage = () => {
   const {
@@ -74,6 +94,7 @@ export const LayoutsPage = () => {
     sidebarCollapsed
   } = useLayout();
 
+  const [maxAutoMode, setMaxAutoMode] = useState<SidebarResponsiveMode>("compact");
   const [customSidebarCollapsed, setCustomSidebarCollapsed] = useState(false);
   const [activeMockRoute, setActiveMockRoute] = useState("overview");
 
@@ -156,6 +177,19 @@ export const LayoutsPage = () => {
               mode: {sidebarMode} · overlayOpen: {String(sidebarOverlayOpen)} · sidebarCollapsed: {String(sidebarCollapsed)}
             </Paragraph>
           </Stack>
+        </Stack>
+      </Section>
+
+      <Section title="Maximum automatic sidebar mode" description="The cap affects auto only; responsive behavior uses the browser viewport, not this preview's width.">
+        <Stack gap="3">
+          <Stack direction="row" wrap gap="2" align="center">
+            <HeaderLabel size="small" uppercase>Auto mode cap:</HeaderLabel>
+            {(["full", "compact", "hidden"] as const).map((mode) => <Button key={mode} text={mode} size="1"
+              kind={maxAutoMode === mode ? "primary" : "default"} onClick={() => setMaxAutoMode(mode)} />)}
+          </Stack>
+          <LayoutProvider maxAutoSidebarMode={maxAutoMode}>
+            <CappedSidebarPreview />
+          </LayoutProvider>
         </Stack>
       </Section>
 
