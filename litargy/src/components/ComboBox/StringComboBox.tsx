@@ -115,7 +115,7 @@ export const StringComboBox = ({ onGetData, value, defaultValue = "", placeholde
   const shown = Array.isArray(values) && query !== null ? filterOptions(values, query) : values;
   return <div ref={containerRef} onBlur={handleBlur} className={clsx(styles.wrapper, variant !== "inherit" && `variant-${variant}`, className)}>
     <div ref={anchorRef} className={clsx(styles.field, "input-control", !isInputAllowed && !disabled && !readOnly && styles.selectOnly, readOnly && styles.readOnly, disabled && styles.disabled)}>
-      <input ref={inputRef} type="text" autoComplete="off" value={currentValue} placeholder={placeholder} disabled={disabled} readOnly={readOnly || !isInputAllowed} className={styles.input}
+      <input ref={inputRef} type="text" role="combobox" aria-expanded={isOpen} aria-haspopup="listbox" autoComplete="off" value={currentValue} placeholder={placeholder} disabled={disabled} readOnly={readOnly || !isInputAllowed} className={styles.input}
         onClick={() => { if (!isInputAllowed && !disabled && !readOnly) { if (openRef.current) closeList(); else openList(false); } }}
         onChange={(event) => handleInputChange(event.target.value)} />
       <Button icon="chevron-down" iconRotation={isOpen ? 180 : 0} kind="ghost" size="1" disabled={disabled || readOnly} onClick={() => { if (openRef.current) closeList(); else openList(false); }} />

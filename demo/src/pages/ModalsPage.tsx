@@ -17,6 +17,7 @@ import {
   Paragraph,
   Section,
   Stack,
+  StagedModal,
   TextInput,
   useModal,
   useModalContext,
@@ -157,11 +158,20 @@ const LockedModalChildControl = ({
 };
 
 /** Showcases Modal, ModalHeader, ModalBody, ModalFooter, useModal, and ModalContext. */
+const StoryNotes = () => {
+  const [notes, setNotes] = useState("");
+  return <InputLabel label="Notes"><TextInput value={notes} onChange={setNotes} placeholder="Navigate away and back" /></InputLabel>;
+};
+
 export const ModalsPage = () => {
   const newUserModal = useModal(false);
   const configurableModal = useModal(false);
   const lockedModal = useModal(false);
   const bodyOnlyModal = useModal(false);
+  const stagedModal = useModal(false);
+  const [storyName, setStoryName] = useState("");
+  const [storyMessage, setStoryMessage] = useState("");
+  const [storyCanClose, setStoryCanClose] = useState(true);
 
   const [selectedVariant, setSelectedVariant] = useState<Variant>("primary");
   const [selectedIconVariant, setSelectedIconVariant] = useState<Variant>("primary");
@@ -179,6 +189,25 @@ export const ModalsPage = () => {
 
   return (
     <Stack gap="5">
+      <Section title="Staged Modal" description="Enter advances, Escape goes back, and async validation can reject a transition">
+        <Stack direction="row" wrap gap="2">
+          <Button text="Open Staged Modal" kind="primary" onClick={() => { setStoryName(""); setStoryMessage(""); stagedModal.open(); }} />
+          <Button text={`User closing: ${storyCanClose ? "on" : "off"}`} size="1" onClick={() => setStoryCanClose((value) => !value)} />
+        </Stack>
+        {storyMessage && <Paragraph size="small">{storyMessage}</Paragraph>}
+        <StagedModal open={stagedModal.isOpen} onClose={stagedModal.close} canClose={storyCanClose} onError={() => setStoryMessage("Stage validation failed.")}
+          onStageComplete={async (_stage, index) => {
+            await new Promise((resolve) => window.setTimeout(resolve, 400));
+            if (index === 0 && !storyName.trim()) { setStoryMessage("Enter a name to continue."); return false; }
+            setStoryMessage("");
+          }}
+          onStoryComplete={async () => { setStoryMessage(`Completed for ${storyName}.`); }}
+          stages={[
+            { id: "name", title: "Your name", subtitle: "First stage", icon: "star", content: <Stack gap="2"><InputLabel label="Name"><TextInput value={storyName} onChange={(value) => { setStoryName(value); setStoryMessage(""); }} placeholder="Enter a name" /></InputLabel>{storyMessage && <Paragraph size="small" variant="danger">{storyMessage}</Paragraph>}</Stack> },
+            { id: "notes", title: "Notes", subtitle: "This field is retained when navigating back", icon: "info", content: <StoryNotes /> },
+            { id: "review", title: "Review", subtitle: "Complete the story", icon: "star", content: <Paragraph>Ready to finish for {storyName}.</Paragraph> }
+          ]} />
+      </Section>
       <Section
         title="Create User Encapsulated Modal"
         description="Encapsulates Modal, ModalHeader, ModalBody (with ComboBox), and ModalFooter"

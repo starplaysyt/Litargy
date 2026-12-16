@@ -25,6 +25,14 @@
   animation: modalDialogIn var(--duration-normal) var(--ease-standard) both;
 }
 
+.backdropClosing {
+  animation: modalBackdropOut var(--duration-normal) var(--ease-standard) both;
+}
+
+.dialogClosing {
+  animation: modalDialogOut var(--duration-normal) var(--ease-standard) both;
+}
+
 .size-sm {
   max-width: 40rem;
 }
@@ -55,6 +63,20 @@
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+}
+
+@keyframes modalBackdropOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes modalDialogOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(0.8rem) scale(0.985); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop, .dialog, .backdropClosing, .dialogClosing { animation-duration: 1ms; }
 }
 
 @media (max-width: 768px) {

@@ -12,6 +12,7 @@ import { createPortal } from "react-dom";
 import type { Variant } from "../../types/variant";
 import styles from "./Modal.module.css";
 import { ModalContext, type ModalContextValue } from "./ModalContext";
+import { focusModalContent } from "./focusModal";
 
 /** Preset maximum widths for Modal dialogs. */
 export type ModalSize = "sm" | "md" | "lg";
@@ -22,6 +23,7 @@ export type ModalProps = {
   defaultOpen?: boolean;
   onOpen?: () => void;
   onClose?: () => void;
+  onEscape?: () => void;
   canClose?: boolean;
   closeOnBackdrop?: boolean;
   size?: ModalSize;
@@ -39,6 +41,7 @@ export const Modal = ({
   defaultOpen = false,
   onOpen,
   onClose,
+  onEscape,
   canClose = true,
   closeOnBackdrop = true,
   size = "md",
@@ -51,11 +54,24 @@ export const Modal = ({
   const isControlled = open !== undefined;
   const [internalOpen, setInternalOpen] = useState<boolean>(defaultOpen);
   const isOpen = isControlled ? open : internalOpen;
+  const [retained, setRetained] = useState(isOpen);
+  const present = isOpen || retained;
+  const isOpenRef = useRef(isOpen);
+  isOpenRef.current = isOpen;
+
+  useEffect(() => {
+    if (isOpen) { setRetained(true); return; }
+    if (!retained) return;
+    const timer = window.setTimeout(() => setRetained(false), 300);
+    return () => window.clearTimeout(timer);
+  }, [isOpen, retained]);
 
   const onOpenRef = useRef(onOpen);
   const onCloseRef = useRef(onClose);
+  const onEscapeRef = useRef(onEscape);
   onOpenRef.current = onOpen;
   onCloseRef.current = onClose;
+  onEscapeRef.current = onEscape;
 
   const wasOpenRef = useRef(false);
   const closedViaDelegateRef = useRef(false);
@@ -63,15 +79,18 @@ export const Modal = ({
   const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!isOpen || typeof document === "undefined") return;
+    if (!present || typeof document === "undefined") return;
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    return () => { if (previous?.isConnected) previous.focus(); };
+  }, [present]);
+
+  useEffect(() => {
+    if (!isOpen || typeof document === "undefined") return;
     const dialog = dialogRef.current;
     if (!dialog) return;
     const container = dialog.querySelector<HTMLElement>('[data-hotkey-isolated="true"]') ?? dialog;
-    const focusable = container.querySelector<HTMLElement>('button:not([disabled]), [href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
-    (focusable ?? container).focus();
-    return () => { if (previous?.isConnected) previous.focus(); };
-  }, [isOpen]);
+    focusModalContent(container);
+  }, [isOpen, present]);
 
   const forceClose = useCallback(() => {
     if (!isOpen) return;
@@ -102,8 +121,10 @@ export const Modal = ({
     }
   }, [isOpen]);
 
+  const requestCloseRef = useRef(requestClose);
+  requestCloseRef.current = requestClose;
   useEffect(() => {
-    if (!isOpen || typeof document === "undefined") return;
+    if (!present || typeof document === "undefined") return;
 
     if (openModalStack.length === 0) {
       savedBodyOverflow = document.body.style.overflow;
@@ -112,9 +133,10 @@ export const Modal = ({
     openModalStack.push(modalId);
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || !isOpenRef.current) return;
       if (openModalStack[openModalStack.length - 1] !== modalId) return;
-      requestClose();
+      if (onEscapeRef.current) onEscapeRef.current();
+      else requestCloseRef.current();
     };
 
     document.addEventListener("keydown", handleKeyDown);
@@ -130,7 +152,7 @@ export const Modal = ({
         savedBodyOverflow = null;
       }
     };
-  }, [isOpen, modalId, requestClose]);
+  }, [present, modalId]);
 
   const contextValue = useMemo<ModalContextValue>(
     () => ({
@@ -144,14 +166,15 @@ export const Modal = ({
     [canClose, forceClose, isOpen, requestClose, titleId, variant]
   );
 
-  if (!isOpen || typeof document === "undefined") {
+  if (!present || typeof document === "undefined") {
     return null;
   }
 
   return createPortal(
     <ModalContext.Provider value={contextValue}>
       <div
-        className={styles.backdrop}
+        className={clsx(styles.backdrop, !isOpen && styles.backdropClosing)}
+        onAnimationEnd={(event) => { if (!isOpen && event.target === event.currentTarget) setRetained(false); }}
         onPointerDown={(event) => {
           pointerDownOnBackdropRef.current = event.target === event.currentTarget;
         }}
@@ -168,12 +191,15 @@ export const Modal = ({
       >
         <div
           ref={dialogRef}
+          data-state={isOpen ? "open" : "closing"}
+          inert={!isOpen || undefined}
           tabIndex={-1}
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
           className={clsx(
             styles.dialog,
+            !isOpen && styles.dialogClosing,
             styles[`size-${size}`],
             variant !== "inherit" && `variant-${variant}`,
             className

@@ -89,3 +89,5 @@ import { ComboBox, InputLabel } from "litargy";
 ## 7. Dependencies
 - **External:** `react`, `react-dom`, `clsx`.
 - **Internal Litargy:** `Button` (`COM_Button`), `FloatingList` (`COM_FloatingList`), `useFloating` (`SYS_Floating`), `Variant` (`src/types/variant.ts`), `styles/theme.css`, `styles/variants.css`, `dist/style.css`.
+
+Editable ComboBox inputs expose their open state via `role="combobox"` and `aria-expanded`, so containing dialogs can preserve open-list keyboard interaction.

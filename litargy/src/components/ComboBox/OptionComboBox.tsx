@@ -125,7 +125,7 @@ export const OptionComboBox = (props: OptionComboBoxProps) => {
   const shown = Array.isArray(items) && query !== null ? filterOptions(items, query) : items;
   return <div ref={containerRef} onBlur={handleBlur} className={clsx(styles.wrapper, variant !== "inherit" && `variant-${variant}`, className)}>
     <div ref={anchorRef} className={clsx(styles.field, "input-control", !isInputAllowed && !disabled && !readOnly && styles.selectOnly, readOnly && styles.readOnly, disabled && styles.disabled)}>
-      <input ref={inputRef} type="text" autoComplete="off" autoFocus={autoFocus} value={display} placeholder={placeholder} disabled={disabled} readOnly={readOnly || !isInputAllowed} className={styles.input}
+      <input ref={inputRef} type="text" role="combobox" aria-expanded={open} aria-haspopup="listbox" autoComplete="off" autoFocus={autoFocus} value={display} placeholder={placeholder} disabled={disabled} readOnly={readOnly || !isInputAllowed} className={styles.input}
         onClick={() => { if (!isInputAllowed && !disabled && !readOnly) { if (openRef.current) close(); else openList(false); } }}
         onChange={(event) => { const next = event.target.value; typedRef.current = true; queryRef.current = next; setQuery(next); setDraft(next); update(next === "" ? undefined : next); if (!openRef.current) openList(true); }} />
       <Button icon="chevron-down" iconRotation={open ? 180 : 0} kind="ghost" size="1" disabled={disabled || readOnly} onClick={() => { if (openRef.current) close(); else openList(false); }} />

@@ -296,3 +296,5 @@ export type { HotkeyBindings, HotkeyBindingsContextValue } from "./components/Ho
 export { useHotkeyBindings } from "./hooks/useHotkeyBindings";
 export { KeyListener } from "./components/KeyListener/KeyListener";
 export type { KeyListenerProps } from "./components/KeyListener/KeyListener";
+export { StagedModal } from "./components/StagedModal/StagedModal";
+export type { StagedModalProps, StagedModalStage } from "./components/StagedModal/StagedModal";
