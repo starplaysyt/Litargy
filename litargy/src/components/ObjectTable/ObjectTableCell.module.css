@@ -1,0 +1,57 @@
+.cell {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--gap-1);
+  width: 100%;
+}
+
+.trigger {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--comp-surface-text);
+  font: inherit;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: text;
+}
+
+.trigger::after {
+  content: "";
+  position: absolute;
+  inset: 0 var(--table-selection-gutter, 0) 0 0;
+}
+
+.trigger:focus-visible {
+  outline: var(--border-width-2) solid var(--comp-border-focus);
+}
+
+.trigger[aria-disabled="true"] {
+  cursor: default;
+  color: var(--comp-disabled-text);
+}
+
+.editor {
+  width: 100%;
+  min-width: 0;
+}
+
+.error {
+  color: var(--comp-text);
+  font: var(--font-small);
+  white-space: normal;
+}
+
+.comboPopup {
+  width: max-content;
+  min-width: min(24rem, calc(100vw - 1.6rem));
+  max-width: calc(100vw - 1.6rem);
+}

@@ -34,6 +34,7 @@ export const ObjectTableHeader = ({
     selectionMode,
     search,
     loading,
+    dataProvider,
     setSearch,
     clearSelection
   } = useObjectTableContext();
@@ -89,6 +90,7 @@ export const ObjectTableHeader = ({
           {variant === "search" && (
             <div className={styles.searchWrap}>
               <TextInput
+                disabled={dataProvider.saving}
                 value={search}
                 onChange={setSearch}
                 placeholder={searchPlaceholder}

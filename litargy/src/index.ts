@@ -17,7 +17,7 @@ export type { ColorPickerProps } from "./components/ColorPicker/ColorPicker";
 export { ColorSlider } from "./components/ColorSlider/ColorSlider";
 export type { ColorSliderChannel, ColorSliderProps } from "./components/ColorSlider/ColorSlider";
 export { ComboBox } from "./components/ComboBox/ComboBox";
-export type { ComboBoxProps } from "./components/ComboBox/ComboBox";
+export type { ComboBoxProps, StringComboBoxProps, OptionComboBoxProps, ComboBoxOptionValue } from "./components/ComboBox/ComboBox";
 export { DateCalendar } from "./components/DateCalendar/DateCalendar";
 export type { DateCalendarProps, DateCalendarView } from "./components/DateCalendar/DateCalendar";
 export { DateInput } from "./components/DateInput/DateInput";
@@ -27,7 +27,7 @@ export type { DateTimeInputProps } from "./components/DateTimeInput/DateTimeInpu
 export { Divider } from "./components/Divider/Divider";
 export type { DividerOrientation, DividerProps } from "./components/Divider/Divider";
 export { FloatingList } from "./components/FloatingList/FloatingList";
-export type { FloatingListProps, FloatingListStage } from "./components/FloatingList/FloatingList";
+export type { FloatingListProps, FloatingListStage, FloatingListOption } from "./components/FloatingList/FloatingList";
 export { FormatInput } from "./components/FormatInput/FormatInput";
 export type { FormatInputProps } from "./components/FormatInput/FormatInput";
 export { Grid } from "./components/Grid/Grid";
@@ -76,14 +76,24 @@ export type { ObjectTablePresetProps } from "./components/ObjectTable/ObjectTabl
 export type {
   ObjectTableColumn,
   ObjectTableColumnMode,
+  ObjectTableEditor,
+  ObjectTableEditorCodec,
   ObjectTableFooterVariant,
   ObjectTableHeaderVariant,
   ObjectTableId,
   ObjectTablePageRequest,
   ObjectTablePageResult,
   ObjectTableProps,
-  ObjectTableSelectionMode
+  ObjectTableSelectionMode,
+  ObjectTableCellHelpers,
+  ObjectTableChangeHandler,
+  TableDataMode,
+  TableDataProvider,
+  TableDataProviderOptions,
+  TableFieldChange,
+  TableFieldSaveResult
 } from "./components/ObjectTable/types";
+export { useTableDataProvider } from "./hooks/useTableDataProvider";
 export { PageContainer } from "./components/PageContainer/PageContainer";
 export type { PageContainerProps, PageContainerTag } from "./components/PageContainer/PageContainer";
 export { Panel } from "./components/Panel/Panel";

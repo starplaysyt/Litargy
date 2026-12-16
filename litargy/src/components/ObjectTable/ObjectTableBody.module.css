@@ -21,6 +21,15 @@
   width: 100%;
   display: flex;
   flex-direction: column;
+  transform-origin: top left;
+  transition: none;
+}
+
+.zooming,
+.zooming *,
+.zooming *::before,
+.zooming *::after {
+  transition: none !important;
 }
 
 .headRow {
@@ -36,6 +45,9 @@
 
 .headCell {
   padding: var(--space-2) var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--gap-2);
   font: var(--font-small);
   font-weight: var(--font-weight-semibold);
   color: var(--comp-text-muted);
@@ -45,6 +57,18 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.headCaption {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.headContent {
+  flex: 0 0 auto;
+  margin-left: auto;
 }
 
 .dataRow {
@@ -77,6 +101,7 @@
 }
 
 .dataCell {
+  position: relative;
   padding: var(--space-2) var(--space-3);
   font: var(--font-base);
   color: var(--comp-surface-text);
@@ -86,6 +111,31 @@
   white-space: nowrap;
   display: flex;
   align-items: center;
+}
+
+.dataCell:has([data-editing="true"]) {
+  background-color: var(--comp-surface-3);
+  border-radius: var(--corner-radius-3);
+}
+
+.selectableEditorCell {
+  --table-selection-gutter: 2.4rem;
+  padding-right: calc(var(--space-3) + var(--table-selection-gutter));
+}
+
+.selectionArea {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: var(--table-selection-gutter);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.selectionArea:focus-visible {
+  outline: var(--border-width-2) solid var(--comp-border-focus);
+  outline-offset: calc(-1 * var(--border-width-2));
 }
 
 .checkCell {

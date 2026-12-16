@@ -126,6 +126,7 @@ export const ObjectTableFooter = ({
         {showPageSize && (
           <div className={styles.pageSizeBox}>
             <ComboBox
+              disabled={loading}
               value={String(pageSize)}
               isInputAllowed={false}
               onGetData={async () => pageSizeOptions.map(String)}

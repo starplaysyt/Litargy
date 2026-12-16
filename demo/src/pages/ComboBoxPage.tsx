@@ -31,6 +31,7 @@ export const ComboBoxPage = () => {
   const [roleError, setRoleError] = useState<string | undefined>(undefined);
 
   const [standalonePick, setStandalonePick] = useState("Option B");
+  const [identifiedValue, setIdentifiedValue] = useState<string | number | undefined>(42);
 
   const fetchRegions = useCallback(async () => {
     await delay(500);
@@ -56,8 +57,9 @@ export const ComboBoxPage = () => {
     <div style={{ paddingTop: "var(--space-4)", display: "grid", gap: "var(--gap-4)" }}>
       <section style={panelStyle}>
         <h2 className="font-base-uppercase" style={{ margin: 0 }}>
-          ComboBox (Async onGetData, isInputAllowed, Error String, Empty, Validation)
+          ComboBox (Async Loading, Prefix Search, Selection & Validation)
         </h2>
+        <span className="font-dim">Type a prefix to load and filter options; a unique exact label resolves to its value on leave.</span>
         <div
           style={{
             display: "grid",
@@ -90,6 +92,16 @@ export const ComboBoxPage = () => {
                   setRoleError("Role selection is required");
                 }
               }}
+            />
+          </InputLabel>
+
+          <InputLabel label="IDENTIFIED OPTIONS (STRING OR NUMBER ID)">
+            <ComboBox
+              optionsMode="objects"
+              value={identifiedValue}
+              placeholder="Type or select an option"
+              onGetData={async () => [{ id: 42, label: "Teacher" }, { id: "student", label: "Student" }]}
+              onChange={setIdentifiedValue}
             />
           </InputLabel>
 
@@ -128,6 +140,7 @@ export const ComboBoxPage = () => {
           <span className="font-dim">Region: {region || "(empty)"}</span>
           <span className="font-dim">Region onLeave: {regionLeave}</span>
           <span className="font-dim">Role: {role || "(empty)"}</span>
+          <span className="font-dim">Identified value: {String(identifiedValue ?? "(empty)")}</span>
         </div>
       </section>
 

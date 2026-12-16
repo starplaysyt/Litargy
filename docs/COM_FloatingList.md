@@ -1,7 +1,7 @@
 # COM_FloatingList
 
 ## 1. Purpose & Responsibility (Single Responsibility)
-`FloatingList` renders a floating option list UI driven strictly by parent-provided `stage` (`"loading" | "error" | "success"`), `values` (`string | string[]`), and `initialSelected`.
+`FloatingList` renders a floating option list UI driven by parent-provided `stage` (`"loading" | "error" | "success"`), `values`, and `initialSelected`. It supports the original string values and identified `{ id: string | number, label: string }` options.
 It does **not** perform async data fetching, manage timeout timers, or control its own open/close lifecycle or portal positioning (those belong to the parent controller such as `ComboBox` and `useFloating`).
 
 ## 2. Decomposition Map
@@ -28,6 +28,8 @@ export type FloatingListProps = {
 - `onSelect` (optional): Delegate called with the clicked option `string` after updating internal selection state.
 - `variant` (optional, default `"inherit"`): Color variant applied as `.variant-${variant}` when not `"inherit"`.
 - `className` (optional): Extra class name for layout overrides.
+
+For identified options use `itemType="option"`, `values: FloatingListOption[] | string`, `initialSelected?: string | number`, and `onSelect?: (option: FloatingListOption) => void`. IDs must be unique and are compared by both type and value; duplicate labels are permitted. The original string API is unchanged. `emptyText` optionally renders a message for an empty successful list; when omitted, an empty list still renders nothing. Passing `selected` controls the highlighted value; explicitly passing `undefined` clears it. Without that prop, selection remains internally managed. Filtering remains the responsibility of the parent.
 
 ## 4. Visual & Styling Contract
 - **CSS Module:** `litargy/src/components/FloatingList/FloatingList.module.css`
