@@ -1,9 +1,9 @@
 .mobileOnlyTopBar {
-  display: none;
+    display: none;
 }
 
 @media (max-width: 768px) {
-  .mobileOnlyTopBar {
-    display: flex;
-  }
+    .mobileOnlyTopBar {
+        display: flex;
+    }
 }

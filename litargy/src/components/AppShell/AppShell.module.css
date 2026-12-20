@@ -1,180 +1,180 @@
 .shell {
-  position: relative;
-  display: flex;
-  flex-direction: row;
-  align-items: stretch;
-  background-color: var(--color-page-bg);
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    background-color: var(--color-page-bg);
 }
 
 .shellReverse {
-  flex-direction: row-reverse;
+    flex-direction: row-reverse;
 }
 
 .scrollNone {
-  height: var(--app-shell-height);
-  overflow: var(--app-shell-overflow);
+    height: var(--app-shell-height);
+    overflow: var(--app-shell-overflow);
 }
 
 .scrollNone .contentColumn,
 .scrollNone .main {
-  overflow: hidden;
+    overflow: hidden;
 }
 
 .scrollOutlet {
-  height: var(--app-shell-height);
-  overflow: var(--app-shell-overflow);
+    height: var(--app-shell-height);
+    overflow: var(--app-shell-overflow);
 }
 
 .scrollOutlet .contentColumn {
-  overflow: hidden;
+    overflow: hidden;
 }
 
 .scrollOutlet .main {
-  overflow-y: var(--app-outlet-overflow-y);
-  overflow-x: var(--app-outlet-overflow-x);
+    overflow-y: var(--app-outlet-overflow-y);
+    overflow-x: var(--app-outlet-overflow-x);
 }
 
 .scrollPage {
-  min-height: 100%;
-  height: auto;
-  overflow: visible;
+    min-height: 100%;
+    height: auto;
+    overflow: visible;
 }
 
 .scrollPage .contentColumn,
 .scrollPage .main {
-  overflow: visible;
+    overflow: visible;
 }
 
 .contentColumn {
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
 }
 
 .sidebarFullSlot {
-  display: flex;
-  flex-shrink: 0;
-  min-height: 0;
+    display: flex;
+    flex-shrink: 0;
+    min-height: 0;
 }
 
 .sidebarCompactSlot {
-  width: 6rem;
-  flex-shrink: 0;
-  position: static;
+    width: 6rem;
+    flex-shrink: 0;
+    position: static;
 }
 
 .sidebarOverlayWrap {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: calc(var(--z-sticky) + 11);
-  display: flex;
-  max-width: 85vw;
-  transition: box-shadow var(--transition-normal);
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: calc(var(--z-sticky) + 11);
+    display: flex;
+    max-width: 85vw;
+    transition: box-shadow var(--transition-normal);
 }
 
 .sidebarOverlayExpanded {
-  box-shadow: var(--shadow-2);
+    box-shadow: var(--shadow-2);
 }
 
 .sidebarDrawerWrap {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: calc(var(--z-sticky) + 11);
-  display: flex;
-  max-width: 85vw;
-  box-shadow: var(--shadow-2);
-  animation: litargy-drawer-slide-left var(--duration-normal) var(--ease-standard);
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: calc(var(--z-sticky) + 11);
+    display: flex;
+    max-width: 85vw;
+    box-shadow: var(--shadow-2);
+    animation: litargy-drawer-slide-left var(--duration-normal) var(--ease-standard);
 }
 
 .sidebarOverlayRight {
-  left: auto;
-  right: 0;
+    left: auto;
+    right: 0;
 }
 
 .sidebarDrawerRight {
-  left: auto;
-  right: 0;
-  animation: litargy-drawer-slide-right var(--duration-normal) var(--ease-standard);
+    left: auto;
+    right: 0;
+    animation: litargy-drawer-slide-right var(--duration-normal) var(--ease-standard);
 }
 
 .sidebarBackdrop {
-  position: absolute;
-  inset: 0;
-  z-index: calc(var(--z-sticky) + 10);
-  background-color: var(--color-overlay);
-  backdrop-filter: blur(var(--blur-overlay));
-  animation: litargy-page-fade var(--duration-normal) var(--ease-standard);
+    position: absolute;
+    inset: 0;
+    z-index: calc(var(--z-sticky) + 10);
+    background-color: var(--color-overlay);
+    backdrop-filter: blur(var(--blur-overlay));
+    animation: litargy-page-fade var(--duration-normal) var(--ease-standard);
 }
 
 .main {
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
 }
 
 .pageContent {
-  width: 100%;
-  min-width: 0;
-  min-height: 0;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 .transition-fade-slide {
-  animation: litargy-page-fade-slide var(--duration-normal) var(--ease-standard);
+    animation: litargy-page-fade-slide var(--duration-normal) var(--ease-standard);
 }
 
 .transition-fade {
-  animation: litargy-page-fade var(--duration-normal) var(--ease-standard);
+    animation: litargy-page-fade var(--duration-normal) var(--ease-standard);
 }
 
 @keyframes litargy-page-fade-slide {
-  from {
-    opacity: 0;
-    transform: translateY(0.8rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    from {
+        opacity: 0;
+        transform: translateY(0.8rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes litargy-page-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
 @keyframes litargy-drawer-slide-left {
-  from {
-    opacity: 0;
-    transform: translateX(-1.6rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+    from {
+        opacity: 0;
+        transform: translateX(-1.6rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 @keyframes litargy-drawer-slide-right {
-  from {
-    opacity: 0;
-    transform: translateX(1.6rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+    from {
+        opacity: 0;
+        transform: translateX(1.6rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }

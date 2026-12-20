@@ -1,101 +1,101 @@
 .topBar {
-  width: 100%;
-  min-height: 5.6rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--gap-3);
-  padding: var(--space-2) var(--space-5);
-  background-color: var(--comp-surface);
-  border-bottom: var(--border-width-2) solid var(--comp-border);
-  transition: all var(--transition-normal);
-  flex-shrink: 0;
+    width: 100%;
+    min-height: 5.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap-3);
+    padding: var(--space-2) var(--space-5);
+    background-color: var(--comp-surface);
+    border-bottom: var(--border-width-2) solid var(--comp-border);
+    transition: all var(--transition-normal);
+    flex-shrink: 0;
 }
 
 .sticky {
-  position: sticky;
-  top: 0;
-  z-index: var(--z-sticky);
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
 }
 
 .left {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: var(--gap-3);
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--gap-3);
 }
 
 .brandLink {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--gap-2);
-  text-decoration: none;
-  flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-2);
+    text-decoration: none;
+    flex-shrink: 0;
 }
 
 .nav {
-  flex: 1;
-  min-width: 0;
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--gap-1);
-  overflow: visible;
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--gap-1);
+    overflow: visible;
 }
 
 .navCustom {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--gap-1);
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--gap-1);
 }
 
 .measureHost {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-  visibility: hidden;
-  pointer-events: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
 }
 
 .measureRow {
-  width: max-content;
-  display: flex;
-  align-items: center;
-  gap: var(--gap-1);
-  white-space: nowrap;
+    width: max-content;
+    display: flex;
+    align-items: center;
+    gap: var(--gap-1);
+    white-space: nowrap;
 }
 
 .overflowTrigger {
-  flex-shrink: 0;
+    flex-shrink: 0;
 }
 
 .overflowMenu {
-  min-width: 20rem;
-  max-height: inherit;
-  overflow-y: auto;
+    min-width: 20rem;
+    max-height: inherit;
+    overflow-y: auto;
 }
 
 .actions {
-  display: flex;
-  align-items: center;
-  gap: var(--gap-2);
-  flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--gap-2);
+    flex-shrink: 0;
 }
 
 .menuButton {
-  flex-shrink: 0;
+    flex-shrink: 0;
 }
 
 @media (max-width: 768px) {
-  .topBar {
-    padding: var(--space-2) var(--space-3);
-    gap: var(--gap-2);
-  }
+    .topBar {
+        padding: var(--space-2) var(--space-3);
+        gap: var(--gap-2);
+    }
 }

@@ -1,17 +1,23 @@
 # COM_Section
 
 ## 1. Purpose & Responsibility (Single Responsibility)
-`Section` composes a structured surface container with an optional uppercase `HeaderLabel` title, dimmed `Paragraph` description, right-aligned `actions` slot, and optional `collapsible` chevron toggle.
-It delegates surface rendering to `Panel`, layout to `Stack`, typography to `HeaderLabel` / `Paragraph`, and toggle action to `Button`.
+
+`Section` composes a structured surface container with an optional uppercase `HeaderLabel` title, dimmed `Paragraph`
+description, right-aligned `actions` slot, and optional `collapsible` chevron toggle.
+It delegates surface rendering to `Panel`, layout to `Stack`, typography to `HeaderLabel` / `Paragraph`, and toggle
+action to `Button`.
 
 ## 2. Decomposition Map
-- **`Section` (`Section.tsx` + `Section.module.css`)** — Coordinates optional header row and collapse state (`defaultCollapsed`).
+
+- **`Section` (`Section.tsx` + `Section.module.css`)** — Coordinates optional header row and collapse state
+  (`defaultCollapsed`).
 - **`Panel` (`COM_Panel`)** — Surface background, border, radius, shadow, and `.variant-*` cascade.
 - **`Stack` (`COM_Stack`)** — Vertical section rhythm and horizontal header alignment.
 - **`HeaderLabel` / `Paragraph` (`COM_HeaderLabel`, `COM_Paragraph`)** — Title and description rendering.
 - **`Button` (`COM_Button`)** — Ghost `size="1"` `chevron-down` collapse trigger.
 
 ## 3. Props & Types (`ComponentProps`)
+
 ```ts
 export type SectionProps = {
   children: ReactNode;
@@ -33,15 +39,19 @@ export type SectionProps = {
 ```
 
 ## 4. Visual & Styling Contract
+
 - **CSS Module:** `litargy/src/components/Section/Section.module.css`
-- **Inherited styling:** Delegates surface/typography/button styling to `Panel`, `HeaderLabel`, `Paragraph`, and `Button`.
+- **Inherited styling:** Delegates surface/typography/button styling to `Panel`, `HeaderLabel`, `Paragraph`, and
+  `Button`.
 
 ## 5. Compatibility Matrix
-| Context | Behavior | Notes |
-| :--- | :--- | :--- |
+
+| Context                  | Behavior                                                                                                           | Notes                                                         |
+|:-------------------------|:-------------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------|
 | Variant-colored sections | Passing `variant="danger"` tints the `Panel` border/soft fill and cascades into `HeaderLabel` and action children. | Supports `collapsible` sections with smooth chevron rotation. |
 
 ## 6. Usage Examples & Interaction Capabilities
+
 ```tsx
 import { Section, Button } from "litargy";
 
@@ -56,5 +66,7 @@ import { Section, Button } from "litargy";
 ```
 
 ## 7. Dependencies
+
 - **External:** `react`, `clsx`.
-- **Internal Litargy:** `Panel`, `Stack`, `HeaderLabel`, `Paragraph`, `Button`, `src/types/layout.ts`, `src/types/variant.ts`, `dist/style.css`.
+- **Internal Litargy:** `Panel`, `Stack`, `HeaderLabel`, `Paragraph`, `Button`, `src/types/layout.ts`,
+  `src/types/variant.ts`, `dist/style.css`.

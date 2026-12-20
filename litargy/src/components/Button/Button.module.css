@@ -1,123 +1,123 @@
 .button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  border: var(--border-width-2) solid var(--comp-border);
-  background-color: var(--comp-soft);
-  color: var(--comp-text);
-  white-space: nowrap;
-  cursor: pointer;
-  user-select: none;
-  transition: all var(--transition-normal);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    border: var(--border-width-2) solid var(--comp-border);
+    background-color: var(--comp-soft);
+    color: var(--comp-text);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: all var(--transition-normal);
 }
 
 .button:hover:not(:disabled) {
-  background-color: var(--comp-glow);
-  border-color: var(--comp-border-hover);
+    background-color: var(--comp-glow);
+    border-color: var(--comp-border-hover);
 }
 
 .button:active:not(:disabled) {
-  transform: translateY(var(--press-offset));
-  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+    transform: translateY(var(--press-offset));
+    transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .button:focus-visible {
-  outline: none;
-  border-color: var(--comp-border-focus);
-  box-shadow: var(--shadow-focus);
+    outline: none;
+    border-color: var(--comp-border-focus);
+    box-shadow: var(--shadow-focus);
 }
 
 .button.iconOnly {
-  width: var(--control-size, var(--size-control-2));
-  padding: 0;
+    width: var(--control-size, var(--size-control-2));
+    padding: 0;
 }
 
 .button.primary {
-  background-color: var(--comp-bg);
-  border-color: transparent;
-  color: var(--comp-contrast);
-  --comp-text: var(--comp-contrast);
-  font-weight: var(--font-weight-semibold);
+    background-color: var(--comp-bg);
+    border-color: transparent;
+    color: var(--comp-contrast);
+    --comp-text: var(--comp-contrast);
+    font-weight: var(--font-weight-semibold);
 }
 
 .button.primary:hover:not(:disabled) {
-  background-color: var(--comp-bg-hover);
-  border-color: transparent;
-  color: var(--comp-contrast-hover);
-  --comp-text: var(--comp-contrast-hover);
+    background-color: var(--comp-bg-hover);
+    border-color: transparent;
+    color: var(--comp-contrast-hover);
+    --comp-text: var(--comp-contrast-hover);
 }
 
 .button.primary:active:not(:disabled) {
-  background-color: var(--comp-bg-active);
+    background-color: var(--comp-bg-active);
 }
 
 .ghost {
-  background-color: transparent;
-  border-color: transparent;
-  color: var(--comp-text);
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--comp-text);
 }
 
 .ghost:hover:not(:disabled) {
-  background-color: var(--comp-soft);
-  border-color: var(--comp-border);
+    background-color: var(--comp-soft);
+    border-color: var(--comp-border);
 }
 
 .button:disabled:not(.loading) {
-  background-color: var(--comp-disabled-bg);
-  border-color: var(--comp-disabled-border);
-  color: var(--comp-disabled-text);
-  --comp-text: var(--comp-disabled-text);
-  opacity: var(--opacity-disabled);
-  cursor: not-allowed;
-  transform: none;
+    background-color: var(--comp-disabled-bg);
+    border-color: var(--comp-disabled-border);
+    color: var(--comp-disabled-text);
+    --comp-text: var(--comp-disabled-text);
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+    transform: none;
 }
 
 .loading {
-  cursor: progress;
-  pointer-events: none;
+    cursor: progress;
+    pointer-events: none;
 }
 
 .mediaSlot {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  overflow: hidden;
-  width: 0;
-  margin-right: 0;
-  opacity: 0;
-  transform: scale(0.5);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    width: 0;
+    margin-right: 0;
+    opacity: 0;
+    transform: scale(0.5);
 }
 
 .mediaSlotIcon {
-  width: var(--control-icon-size, var(--size-icon-2));
-  opacity: 1;
-  transform: scale(1);
+    width: var(--control-icon-size, var(--size-icon-2));
+    opacity: 1;
+    transform: scale(1);
 }
 
 .mediaSlotSpinner {
-  width: var(--control-spinner-size, var(--size-spinner-2));
-  opacity: 1;
-  transform: scale(1);
+    width: var(--control-spinner-size, var(--size-spinner-2));
+    opacity: 1;
+    transform: scale(1);
 }
 
 .mediaSlotSpaced {
-  margin-right: var(--control-gap, var(--gap-2));
+    margin-right: var(--control-gap, var(--gap-2));
 }
 
 .spinner {
-  display: inline-block;
-  flex-shrink: 0;
-  border-radius: var(--corner-radius-full);
-  border: 0.15rem solid var(--comp-text);
-  border-top-color: transparent;
-  transition: opacity var(--transition-normal), border-color var(--transition-normal);
-  animation: litargy-button-spin 0.7s linear infinite;
+    display: inline-block;
+    flex-shrink: 0;
+    border-radius: var(--corner-radius-full);
+    border: 0.15rem solid var(--comp-text);
+    border-top-color: transparent;
+    transition: opacity var(--transition-normal), border-color var(--transition-normal);
+    animation: litargy-button-spin 0.7s linear infinite;
 }
 
 @keyframes litargy-button-spin {
-  to {
-    transform: rotate(360deg);
-  }
+    to {
+        transform: rotate(360deg);
+    }
 }

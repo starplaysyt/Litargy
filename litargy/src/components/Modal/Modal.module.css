@@ -1,90 +1,102 @@
 .backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-modal);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-4);
-  background-color: var(--color-overlay);
-  backdrop-filter: blur(var(--blur-overlay));
-  animation: modalBackdropIn var(--duration-normal) var(--ease-standard) both;
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+    background-color: var(--color-overlay);
+    backdrop-filter: blur(var(--blur-overlay));
+    animation: modalBackdropIn var(--duration-normal) var(--ease-standard) both;
 }
 
 .dialog {
-  width: 100%;
-  max-height: calc(100dvh - var(--space-6));
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background-color: var(--comp-surface);
-  color: var(--comp-surface-text);
-  border: var(--border-width-2) solid var(--comp-border);
-  border-radius: var(--corner-radius-1);
-  box-shadow: var(--shadow-2);
-  animation: modalDialogIn var(--duration-normal) var(--ease-standard) both;
+    width: 100%;
+    max-height: calc(100dvh - var(--space-6));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--comp-surface);
+    color: var(--comp-surface-text);
+    border: var(--border-width-2) solid var(--comp-border);
+    border-radius: var(--corner-radius-1);
+    box-shadow: var(--shadow-2);
+    animation: modalDialogIn var(--duration-normal) var(--ease-standard) both;
 }
 
 .backdropClosing {
-  animation: modalBackdropOut var(--duration-normal) var(--ease-standard) both;
+    animation: modalBackdropOut var(--duration-normal) var(--ease-standard) both;
 }
 
 .dialogClosing {
-  animation: modalDialogOut var(--duration-normal) var(--ease-standard) both;
+    animation: modalDialogOut var(--duration-normal) var(--ease-standard) both;
 }
 
 .size-sm {
-  max-width: 40rem;
+    max-width: 40rem;
 }
 
 .size-md {
-  max-width: 52rem;
+    max-width: 52rem;
 }
 
 .size-lg {
-  max-width: 68rem;
+    max-width: 68rem;
 }
 
 @keyframes modalBackdropIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
 @keyframes modalDialogIn {
-  from {
-    opacity: 0;
-    transform: translateY(0.8rem) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+    from {
+        opacity: 0;
+        transform: translateY(0.8rem) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 @keyframes modalBackdropOut {
-  from { opacity: 1; }
-  to { opacity: 0; }
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
 }
 
 @keyframes modalDialogOut {
-  from { opacity: 1; transform: translateY(0) scale(1); }
-  to { opacity: 0; transform: translateY(0.8rem) scale(0.985); }
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(0.8rem) scale(0.985);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .backdrop, .dialog, .backdropClosing, .dialogClosing { animation-duration: 1ms; }
+    .backdrop, .dialog, .backdropClosing, .dialogClosing {
+        animation-duration: 1ms;
+    }
 }
 
 @media (max-width: 768px) {
-  .backdrop {
-    padding: var(--space-3);
-  }
+    .backdrop {
+        padding: var(--space-3);
+    }
 
-  .dialog {
-    max-height: calc(100dvh - var(--space-5));
-  }
+    .dialog {
+        max-height: calc(100dvh - var(--space-5));
+    }
 }

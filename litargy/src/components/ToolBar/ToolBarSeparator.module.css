@@ -1,17 +1,17 @@
 .vertical {
-  width: var(--border-width-2);
-  align-self: stretch;
-  min-height: 1.8rem;
-  margin: var(--space-half) 0;
-  background-color: var(--comp-divider);
-  flex-shrink: 0;
+    width: var(--border-width-2);
+    align-self: stretch;
+    min-height: 1.8rem;
+    margin: var(--space-half) 0;
+    background-color: var(--comp-divider);
+    flex-shrink: 0;
 }
 
 .horizontal {
-  height: var(--border-width-2);
-  align-self: stretch;
-  min-width: 1.8rem;
-  margin: 0 var(--space-half);
-  background-color: var(--comp-divider);
-  flex-shrink: 0;
+    height: var(--border-width-2);
+    align-self: stretch;
+    min-width: 1.8rem;
+    margin: 0 var(--space-half);
+    background-color: var(--comp-divider);
+    flex-shrink: 0;
 }

@@ -1,17 +1,26 @@
 # COM_DateTimeInputs (`DateInput`, `TimeInput`, `DateTimeInput`)
 
 ## 1. Purpose & Responsibility (Single Responsibility)
-`DateInput`, `TimeInput`, and `DateTimeInput` pair a standard Litargy text input field with an attached right-side trigger button opening a portaled `DateCalendar` and/or `TimeSelector` popup via `useFloating`.
-All ISO string parsing, formatting, comparisons, and `[min, max]` clamping are delegated to `/home/user/litargy/src/utils/dateTimeCodec.ts` (`useDateTimeCodec`).
+
+`DateInput`, `TimeInput`, and `DateTimeInput` pair a standard Litargy text input field with an attached right-side
+trigger button opening a portaled `DateCalendar` and/or `TimeSelector` popup via `useFloating`.
+All ISO string parsing, formatting, comparisons, and `[min, max]` clamping are delegated to
+`/home/user/litargy/src/utils/dateTimeCodec.ts` (`useDateTimeCodec`).
 
 ## 2. Decomposition Map
-- **`utils/dateTimeCodec.ts`** — Pure ISO 8601 conversions (`YYYY-MM-DD`, `HH:mm[:ss]`, `YYYY-MM-DDTHH:mm[:ss]`), validators, comparisons, and clamping.
-- **`Input/pickerField.module.css`** — Shared `.wrapper`, `.field`, `.input`, `.selectOnly`, `.readOnly`, `.disabled` shell.
+
+- **`utils/dateTimeCodec.ts`** — Pure ISO 8601 conversions (`YYYY-MM-DD`, `HH:mm[:ss]`, `YYYY-MM-DDTHH:mm[:ss]`),
+  validators, comparisons, and clamping.
+- **`Input/pickerField.module.css`** — Shared `.wrapper`, `.field`, `.input`, `.selectOnly`, `.readOnly`, `.disabled`
+  shell.
 - **`DateInput` (`DateInput.tsx`)** — Input + calendar button + `DateCalendar` portal (`minDate`, `maxDate`).
-- **`TimeInput` (`TimeInput.tsx`)** — Input + clock button + `TimeSelector` portal (`minTime`, `maxTime`, `showSeconds`, `minuteStep`).
-- **`DateTimeInput` (`DateTimeInput.tsx` + `DateTimeInput.module.css`)** — Input + calendar button + combined `DateCalendar` + `TimeSelector` portal (`minDateTime`, `maxDateTime`, `showSeconds`, `minuteStep`).
+- **`TimeInput` (`TimeInput.tsx`)** — Input + clock button + `TimeSelector` portal (`minTime`, `maxTime`, `showSeconds`,
+  `minuteStep`).
+- **`DateTimeInput` (`DateTimeInput.tsx` + `DateTimeInput.module.css`)** — Input + calendar button + combined
+  `DateCalendar` + `TimeSelector` portal (`minDateTime`, `maxDateTime`, `showSeconds`, `minuteStep`).
 
 ## 3. Props & Types (`ComponentProps`)
+
 ```ts
 export type DateInputProps = {
   value?: string;
@@ -70,17 +79,21 @@ export type DateTimeInputProps = {
 ```
 
 ## 4. Visual & Styling Contract
+
 - Reuses `input-control` (`3.6rem` height) from `theme.css` and `--comp-*` variables via `pickerField.module.css`.
-- Popups portal to `document.body` through `useFloating` (`matchAnchorWidth: false`), inheriting `.variant-*` and lifting above `Modal` (`[aria-modal="true"]`) automatically.
+- Popups portal to `document.body` through `useFloating` (`matchAnchorWidth: false`), inheriting `.variant-*` and
+  lifting above `Modal` (`[aria-modal="true"]`) automatically.
 
 ## 5. Compatibility Matrix
-| Context | Behavior | Notes |
-| :--- | :--- | :--- |
-| Manual typing + `onLeave` | Live `onChange` when valid and in range; blurs normalize/clamp into `[min, max]` or revert invalid text. | `isInputAllowed={false}` enables click-to-open picker-only mode. |
-| Auto-close | `DateInput` closes on day click; `TimeInput` closes after all visible time columns are picked; `DateTimeInput` closes after both date & time are picked in the current open session. | Outside click and `Escape` always close without discarding already-committed picks. |
-| Inside `InputLabel` | Inherits `.variant-danger` border/glow on validation errors. | Consistent with `TextInput`, `NumberInput`, `FormatInput`, `ComboBox`. |
+
+| Context                   | Behavior                                                                                                                                                                             | Notes                                                                               |
+|:--------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------|
+| Manual typing + `onLeave` | Live `onChange` when valid and in range; blurs normalize/clamp into `[min, max]` or revert invalid text.                                                                             | `isInputAllowed={false}` enables click-to-open picker-only mode.                    |
+| Auto-close                | `DateInput` closes on day click; `TimeInput` closes after all visible time columns are picked; `DateTimeInput` closes after both date & time are picked in the current open session. | Outside click and `Escape` always close without discarding already-committed picks. |
+| Inside `InputLabel`       | Inherits `.variant-danger` border/glow on validation errors.                                                                                                                         | Consistent with `TextInput`, `NumberInput`, `FormatInput`, `ComboBox`.              |
 
 ## 6. Usage Examples & Interaction Capabilities
+
 ```tsx
 import { DateInput, DateTimeInput, InputLabel, TimeInput } from "litargy";
 
@@ -94,5 +107,6 @@ import { DateInput, DateTimeInput, InputLabel, TimeInput } from "litargy";
 ```
 
 ## 7. Dependencies
+
 - **External:** `react`, `clsx`.
 - **Internal Litargy:** `Button`, `DateCalendar`, `TimeSelector`, `useFloating`, `utils/dateTimeCodec`, `Variant`.

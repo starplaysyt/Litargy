@@ -1,38 +1,38 @@
 .wrapper {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--gap-1);
-  flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-1);
+    flex-shrink: 0;
 }
 
 .wrapperVertical {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
 }
 
 .buttonHorizontal {
-  flex-shrink: 0;
+    flex-shrink: 0;
 }
 
 .buttonVertical {
-  width: 100%;
-  justify-content: flex-start;
-  flex-shrink: 0;
+    width: 100%;
+    justify-content: flex-start;
+    flex-shrink: 0;
 }
 
 .wrapperVertical .buttonVertical {
-  flex: 1;
-  min-width: 0;
+    flex: 1;
+    min-width: 0;
 }
 
 .buttonVerticalCollapsed {
-  width: 100%;
-  justify-content: center;
-  flex-shrink: 0;
+    width: 100%;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
 .badge {
-  flex-shrink: 0;
+    flex-shrink: 0;
 }

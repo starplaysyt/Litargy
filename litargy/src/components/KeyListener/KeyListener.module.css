@@ -1,14 +1,14 @@
 .input.input:read-only:not(:disabled) {
-  cursor: pointer;
-  background-color: var(--comp-surface-2);
-  color: var(--comp-surface-text);
+    cursor: pointer;
+    background-color: var(--comp-surface-2);
+    color: var(--comp-surface-text);
 }
 
 .input:read-only:hover:not(:disabled) {
-  border-color: var(--comp-border-hover);
+    border-color: var(--comp-border-hover);
 }
 
 .input:read-only:focus:not(:disabled) {
-  border-color: var(--comp-border-focus);
-  box-shadow: 0 0 0 var(--border-glow-width) var(--comp-glow);
+    border-color: var(--comp-border-focus);
+    box-shadow: 0 0 0 var(--border-glow-width) var(--comp-glow);
 }

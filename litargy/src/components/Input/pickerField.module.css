@@ -1,73 +1,73 @@
 .wrapper {
-  width: 100%;
+    width: 100%;
 }
 
 .field {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  padding: 0 var(--space-1) 0 var(--space-3);
-  border-style: solid;
-  border-color: var(--comp-border);
-  background-color: var(--comp-surface-2);
-  transition: all var(--transition-normal);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 var(--space-1) 0 var(--space-3);
+    border-style: solid;
+    border-color: var(--comp-border);
+    background-color: var(--comp-surface-2);
+    transition: all var(--transition-normal);
 }
 
 .field:hover:not(.disabled):not(.readOnly) {
-  border-color: var(--comp-border-hover);
+    border-color: var(--comp-border-hover);
 }
 
 .field:focus-within:not(.disabled):not(.readOnly) {
-  border-color: var(--comp-border-focus);
-  box-shadow: 0 0 0 var(--border-glow-width) var(--comp-glow);
+    border-color: var(--comp-border-focus);
+    box-shadow: 0 0 0 var(--border-glow-width) var(--comp-glow);
 }
 
 .input {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  border: none;
-  background: transparent;
-  padding: 0;
-  outline: none;
-  font: var(--font-base);
-  color: var(--comp-surface-text);
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    background: transparent;
+    padding: 0;
+    outline: none;
+    font: var(--font-base);
+    color: var(--comp-surface-text);
 }
 
 .input::placeholder {
-  color: var(--comp-text-dim);
-  opacity: 1;
+    color: var(--comp-text-dim);
+    opacity: 1;
 }
 
 .selectOnly {
-  cursor: pointer;
+    cursor: pointer;
 }
 
 .selectOnly .input {
-  cursor: pointer;
-  caret-color: transparent;
-  user-select: none;
+    cursor: pointer;
+    caret-color: transparent;
+    user-select: none;
 }
 
 .readOnly {
-  cursor: default;
-  background-color: var(--comp-surface);
+    cursor: default;
+    background-color: var(--comp-surface);
 }
 
 .readOnly .input {
-  color: var(--comp-text-dim);
-  cursor: default;
-  caret-color: transparent;
+    color: var(--comp-text-dim);
+    cursor: default;
+    caret-color: transparent;
 }
 
 .disabled {
-  background-color: var(--comp-disabled-bg);
-  border-color: var(--comp-disabled-border);
-  opacity: var(--opacity-disabled);
-  cursor: not-allowed;
+    background-color: var(--comp-disabled-bg);
+    border-color: var(--comp-disabled-border);
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
 }
 
 .disabled .input {
-  color: var(--comp-disabled-text);
-  cursor: not-allowed;
+    color: var(--comp-disabled-text);
+    cursor: not-allowed;
 }

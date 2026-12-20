@@ -1,89 +1,88 @@
 .root {
-  display: grid;
-  grid-template-columns: minmax(22rem, 1.15fr) minmax(22rem, 1fr);
-  gap: var(--gap-4);
-  align-items: start;
-  padding: var(--space-3);
-  border-radius: var(--corner-radius-1);
-  border: var(--border-width-2) solid var(--comp-border);
-  background-color: var(--comp-surface);
+    display: grid;
+    grid-template-columns: minmax(22rem, 1.15fr) minmax(22rem, 1fr);
+    gap: var(--gap-4);
+    align-items: start;
+    padding: var(--space-3);
+    border-radius: var(--corner-radius-1);
+    border: var(--border-width-2) solid var(--comp-border);
+    background-color: var(--comp-surface);
 }
 
 .leftColumn {
-  display: grid;
-  gap: var(--gap-3);
-  min-width: 0;
+    display: grid;
+    gap: var(--gap-3);
+    min-width: 0;
 }
 
 .sliders {
-  display: grid;
-  gap: var(--gap-2);
-  padding: 0 var(--space-1);
+    display: grid;
+    gap: var(--gap-2);
+    padding: 0 var(--space-1);
 }
 
 .rightColumn {
-  display: grid;
-  gap: var(--gap-3);
-  min-width: 0;
+    display: grid;
+    gap: var(--gap-3);
+    min-width: 0;
 }
 
 .previewCard {
-  display: flex;
-  align-items: center;
-  gap: var(--gap-3);
-  padding: var(--space-2);
-  border-radius: var(--corner-radius-2);
-  border: var(--border-width-2) solid var(--comp-divider);
-  background-color: var(--comp-surface-2);
+    display: flex;
+    align-items: center;
+    gap: var(--gap-3);
+    padding: var(--space-2);
+    border-radius: var(--corner-radius-2);
+    border: var(--border-width-2) solid var(--comp-divider);
+    background-color: var(--comp-surface-2);
 }
 
 .swatchChecker {
-  position: relative;
-  width: 4.0rem;
-  height: 4.0rem;
-  flex-shrink: 0;
-  border-radius: var(--corner-radius-3);
-  border: var(--border-width-2) solid var(--comp-border);
-  overflow: hidden;
-  background-color: #24242e;
-  background-image:
-    linear-gradient(45deg, #3a3a4a 25%, transparent 25%),
+    position: relative;
+    width: 4.0rem;
+    height: 4.0rem;
+    flex-shrink: 0;
+    border-radius: var(--corner-radius-3);
+    border: var(--border-width-2) solid var(--comp-border);
+    overflow: hidden;
+    background-color: #24242e;
+    background-image: linear-gradient(45deg, #3a3a4a 25%, transparent 25%),
     linear-gradient(-45deg, #3a3a4a 25%, transparent 25%),
     linear-gradient(45deg, transparent 75%, #3a3a4a 75%),
     linear-gradient(-45deg, transparent 75%, #3a3a4a 75%);
-  background-size: 0.8rem 0.8rem;
-  background-position: 0 0, 0 0.4rem, 0.4rem -0.4rem, -0.4rem 0;
+    background-size: 0.8rem 0.8rem;
+    background-position: 0 0, 0 0.4rem, 0.4rem -0.4rem, -0.4rem 0;
 }
 
 .swatchFill {
-  position: absolute;
-  inset: 0;
+    position: absolute;
+    inset: 0;
 }
 
 .previewMeta {
-  display: grid;
-  gap: var(--gap-half);
-  min-width: 0;
+    display: grid;
+    gap: var(--gap-half);
+    min-width: 0;
 }
 
 .hexReadout {
-  color: var(--comp-surface-text);
-  font-weight: var(--font-weight-semibold);
+    color: var(--comp-surface-text);
+    font-weight: var(--font-weight-semibold);
 }
 
 .subReadout {
-  color: var(--comp-text-muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+    color: var(--comp-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .disabled {
-  opacity: var(--opacity-disabled);
+    opacity: var(--opacity-disabled);
 }
 
 @media (max-width: 680px) {
-  .root {
-    grid-template-columns: minmax(0, 1fr);
-  }
+    .root {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

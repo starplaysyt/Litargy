@@ -1,83 +1,83 @@
 .font-small {
-  font: var(--font-small);
-  color: var(--comp-text, var(--color-text));
+    font: var(--font-small);
+    color: var(--comp-text, var(--color-text));
 }
 
 .font-small-uppercase {
-  font: var(--font-small);
-  color: var(--comp-text, var(--color-text));
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+    font: var(--font-small);
+    color: var(--comp-text, var(--color-text));
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
 .font-base {
-  font: var(--font-base);
-  color: var(--comp-text, var(--color-text));
+    font: var(--font-base);
+    color: var(--comp-text, var(--color-text));
 }
 
 .font-base-uppercase {
-  font: var(--font-base);
-  color: var(--comp-text, var(--color-text));
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+    font: var(--font-base);
+    color: var(--comp-text, var(--color-text));
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
 .font-dim {
-  font: var(--font-dim);
-  color: var(--comp-text-dim, var(--color-text-dim));
+    font: var(--font-dim);
+    color: var(--comp-text-dim, var(--color-text-dim));
 }
 
 .font-dim-uppercase {
-  font: var(--font-dim);
-  color: var(--comp-text-dim, var(--color-text-dim));
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+    font: var(--font-dim);
+    color: var(--comp-text-dim, var(--color-text-dim));
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
 .font-md {
-  font: var(--font-md);
-  color: var(--comp-text, var(--color-text));
+    font: var(--font-md);
+    color: var(--comp-text, var(--color-text));
 }
 
 .font-md-uppercase {
-  font: var(--font-md);
-  color: var(--comp-text, var(--color-text));
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+    font: var(--font-md);
+    color: var(--comp-text, var(--color-text));
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
 .font-lg {
-  font: var(--font-lg);
-  color: var(--comp-text, var(--color-text));
+    font: var(--font-lg);
+    color: var(--comp-text, var(--color-text));
 }
 
 .font-lg-uppercase {
-  font: var(--font-lg);
-  color: var(--comp-text, var(--color-text));
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+    font: var(--font-lg);
+    color: var(--comp-text, var(--color-text));
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
 .font-xl {
-  font: var(--font-xl);
-  color: var(--comp-text, var(--color-text));
+    font: var(--font-xl);
+    color: var(--comp-text, var(--color-text));
 }
 
 .font-xl-uppercase {
-  font: var(--font-xl);
-  color: var(--comp-text, var(--color-text));
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+    font: var(--font-xl);
+    color: var(--comp-text, var(--color-text));
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
 .font-2xl {
-  font: var(--font-2xl);
-  color: var(--comp-text, var(--color-text));
+    font: var(--font-2xl);
+    color: var(--comp-text, var(--color-text));
 }
 
 .font-2xl-uppercase {
-  font: var(--font-2xl);
-  color: var(--comp-text, var(--color-text));
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+    font: var(--font-2xl);
+    color: var(--comp-text, var(--color-text));
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }

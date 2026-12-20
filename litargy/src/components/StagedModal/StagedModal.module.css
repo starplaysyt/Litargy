@@ -1,62 +1,142 @@
 .shell {
-  overflow: visible;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  animation: none;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    animation: none;
 }
 
 .shell[data-state="closing"] {
-  animation: modalStageOut var(--duration-normal) var(--ease-standard) both;
+    animation: modalStageOut var(--duration-normal) var(--ease-standard) both;
 }
 
 @keyframes modalStageOut {
-  from { opacity: 1; transform: translateY(0) scale(1); }
-  to { opacity: 0; transform: translateY(0.8rem) scale(0.985); }
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(0.8rem) scale(0.985);
+    }
 }
 
 .stack {
-  display: grid;
-  min-height: 0;
-  max-height: inherit;
+    display: grid;
+    min-height: 0;
+    max-height: inherit;
 }
 
 .card {
-  grid-area: 1 / 1;
-  min-width: 0;
-  min-height: 0;
-  max-height: calc(100dvh - var(--space-6));
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: var(--comp-surface);
-  border: var(--border-width-2) solid var(--comp-border);
-  border-radius: var(--corner-radius-1);
-  box-shadow: var(--shadow-2);
+    grid-area: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+    max-height: calc(100dvh - var(--space-6));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--comp-surface);
+    border: var(--border-width-2) solid var(--comp-border);
+    border-radius: var(--corner-radius-1);
+    box-shadow: var(--shadow-2);
 }
 
 .navigation {
-  display: flex;
-  align-items: center;
-  gap: var(--gap-2);
-  width: 100%;
-  min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--gap-2);
+    width: 100%;
+    min-width: 0;
 }
 
-.next { margin-left: auto; }
-.hidden { display: none; }
-.forwardIn { animation: fromRight 400ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-.forwardOut { animation: toLeft 400ms cubic-bezier(0.22, 1, 0.36, 1) both; pointer-events: none; }
-.backIn { animation: fromLeft 400ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-.backOut { animation: toRight 400ms cubic-bezier(0.22, 1, 0.36, 1) both; pointer-events: none; }
-.rejected { animation: reject var(--duration-normal) var(--ease-standard); }
+.next {
+    margin-left: auto;
+}
 
-@keyframes fromLeft { from { transform: translateX(-100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-@keyframes toRight { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
-@keyframes fromRight { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-@keyframes toLeft { from { transform: translateX(0); opacity: 1; } to { transform: translateX(-100%); opacity: 0; } }
-@keyframes reject { 0%, 100% { transform: translateX(0); } 35% { transform: translateX(-0.8rem); } 70% { transform: translateX(0.8rem); } }
+.hidden {
+    display: none;
+}
+
+.forwardIn {
+    animation: fromRight 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.forwardOut {
+    animation: toLeft 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    pointer-events: none;
+}
+
+.backIn {
+    animation: fromLeft 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.backOut {
+    animation: toRight 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    pointer-events: none;
+}
+
+.rejected {
+    animation: reject var(--duration-normal) var(--ease-standard);
+}
+
+@keyframes fromLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes toRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+@keyframes fromRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes toLeft {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+}
+
+@keyframes reject {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    35% {
+        transform: translateX(-0.8rem);
+    }
+    70% {
+        transform: translateX(0.8rem);
+    }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .shell[data-state="closing"], .forwardIn, .forwardOut, .backIn, .backOut, .rejected { animation-duration: 1ms; }
+    .shell[data-state="closing"], .forwardIn, .forwardOut, .backIn, .backOut, .rejected {
+        animation-duration: 1ms;
+    }
 }
