@@ -20,6 +20,22 @@ export {ComboBox} from "./components/ComboBox/ComboBox";
 export type {
     ComboBoxProps, StringComboBoxProps, OptionComboBoxProps, ComboBoxOptionValue
 } from "./components/ComboBox/ComboBox";
+export {createFullDataProvider} from "./data/createFullDataProvider";
+export {createPagedDataProvider} from "./data/createPagedDataProvider";
+export type {
+    ArrayDataProvider,
+    CursorDataPage,
+    CursorDataPageRequest,
+    DataProvider,
+    DataProviderSnapshot,
+    DataProviderStatus,
+    FullDataProvider,
+    PagedData,
+    PagedDataProvider,
+    PagedDataProviderOptions
+} from "./data/types";
+export {useArrayDataProvider} from "./hooks/useArrayDataProvider";
+export {useDataProvider} from "./hooks/useDataProvider";
 export {DateCalendar} from "./components/DateCalendar/DateCalendar";
 export type {DateCalendarProps, DateCalendarView} from "./components/DateCalendar/DateCalendar";
 export {DateInput} from "./components/DateInput/DateInput";

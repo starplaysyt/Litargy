@@ -29,6 +29,7 @@ import {ColorsPage} from "./pages/ColorsPage";
 import {ComboBoxPage} from "./pages/ComboBoxPage";
 import {ContainersPage} from "./pages/ContainersPage";
 import {DateTimePage} from "./pages/DateTimePage";
+import {DataProvidersPage} from "./pages/DataProvidersPage";
 import {InputsPage} from "./pages/InputsPage";
 import {HotkeysPage} from "./pages/HotkeysPage";
 import {LayoutsPage} from "./pages/LayoutsPage";
@@ -349,6 +350,15 @@ const initialNavigationNodes: NavigationRouteNode[] = defineNavigation([
         group: "Inputs & Data",
         placement: "both",
         element: withScrollPage(<TablesPage/>)
+    },
+    {
+        id: "data-providers",
+        label: "Data Providers",
+        to: "/data-providers",
+        icon: "menu",
+        group: "Inputs & Data",
+        placement: "both",
+        element: withScrollPage(<DataProvidersPage/>)
     },
     {
         id: "layouts",
