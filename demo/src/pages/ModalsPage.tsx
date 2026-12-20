@@ -21,6 +21,7 @@ import {
   TextInput,
   useModal,
   useModalContext,
+  useArrayDataProvider,
   type Variant
 } from "litargy";
 
@@ -60,6 +61,7 @@ const CreateUserModal = ({
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [role, setRole] = useState("");
+    const roleProvider = useArrayDataProvider(roleItems);
 
     const handleCreate = () => {
         const label = `${fullName || "Unnamed User"} <${email || "no-email"}> (${role || "no role"})`;
@@ -108,11 +110,12 @@ const CreateUserModal = ({
 
                     <InputLabel label="Role" tag="required">
                         <ComboBox
+                            dataProvider={roleProvider}
+                            getItemText={(item) => item.label}
                             value={role}
                             onChange={setRole}
                             placeholder="Select role..."
                             isInputAllowed={false}
-                            onGetData={async () => roleItems.map((item) => item.label)}
                         />
                     </InputLabel>
                 </Stack>

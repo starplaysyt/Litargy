@@ -7,7 +7,6 @@ import {
     CheckBox,
     ColorInput,
     ColorPicker,
-    ComboBox,
     DateCalendar,
     DateInput,
     DateTimeInput,
@@ -63,8 +62,6 @@ import {
     TopBar,
     TopNavLayout
 } from "litargy";
-import {StringComboBox} from "../../../litargy/src/components/ComboBox/StringComboBox";
-import {OptionComboBox} from "../../../litargy/src/components/ComboBox/OptionComboBox";
 import {ObjectTableCell} from "../../../litargy/src/components/ObjectTable/ObjectTableCell";
 import {ObjectTableCellEditor} from "../../../litargy/src/components/ObjectTable/ObjectTableCellEditor";
 import {TableInput} from "../../../litargy/src/components/ObjectTable/TableInput";
@@ -72,13 +69,12 @@ import {StagedModalCards} from "../../../litargy/src/components/StagedModal/Stag
 import {Modal as SourceModal} from "../../../litargy/src/components/Modal/Modal";
 import {
     columns,
-    fetchIdentifiedOptions,
-    fetchOptions,
     noop,
     options,
     PreviewColorArea,
     PreviewColorInputs,
     PreviewColorSlider,
+    PreviewComboBox,
     PreviewInputRefs,
     previewNavigationNodes,
     PreviewSourceTable,
@@ -128,8 +124,7 @@ const ComponentPreviews = () => (
                                                                placeholder="Email"/></ComponentPreview>
             <ComponentPreview path="/InputLabel"><InputLabel label="Name" tag="required"><TextInput
                 placeholder="Enter a name"/></InputLabel></ComponentPreview>
-            <ComponentPreview path="/ComboBox"><ComboBox onGetData={fetchOptions}
-                                                         placeholder="Choose a region"/></ComponentPreview>
+            <ComponentPreview path="/ComboBox"><PreviewComboBox/></ComponentPreview>
             <ComponentPreview path="/FloatingList"><FloatingList stage="success" values={options}
                                                                  initialSelected="North"/></ComponentPreview>
             <ComponentPreview path="/SegmentedControl"><SegmentedControl options={selectOptions}
@@ -248,11 +243,6 @@ const ComponentPreviews = () => (
                 dataProvider={provider} columns={columns} title="People"/>}</PreviewTableData></ComponentPreview>
             <ComponentPreview path="/SimpleListTable"><PreviewTableData>{(provider) => <SimpleListTable
                 dataProvider={provider} columns={columns} title="People"/>}</PreviewTableData></ComponentPreview>
-            <ComponentPreview path="/StringComboBox"><StringComboBox onGetData={fetchOptions}
-                                                                     placeholder="Choose a region"/></ComponentPreview>
-            <ComponentPreview path="/OptionComboBox"><OptionComboBox optionsMode="objects"
-                                                                     onGetData={fetchIdentifiedOptions}
-                                                                     placeholder="Choose a region"/></ComponentPreview>
             <ComponentPreview path="/ObjectTableCell"><PreviewSourceTable><ObjectTableCell record={rows[0]} column={{
                 key: "name",
                 caption: "Name",

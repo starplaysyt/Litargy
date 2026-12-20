@@ -18,7 +18,9 @@ export {ColorSlider} from "./components/ColorSlider/ColorSlider";
 export type {ColorSliderChannel, ColorSliderProps} from "./components/ColorSlider/ColorSlider";
 export {ComboBox} from "./components/ComboBox/ComboBox";
 export type {
-    ComboBoxProps, StringComboBoxProps, OptionComboBoxProps, ComboBoxOptionValue
+    ComboBoxDataProvider,
+    ComboBoxIndexedItem,
+    ComboBoxProps
 } from "./components/ComboBox/ComboBox";
 export {createFullDataProvider} from "./data/createFullDataProvider";
 export {createPagedDataProvider} from "./data/createPagedDataProvider";

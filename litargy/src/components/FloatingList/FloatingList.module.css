@@ -1,12 +1,14 @@
 .list {
     display: grid;
     gap: var(--gap-1);
+    max-height: min(24rem, 60vh);
     padding: var(--space-1);
     background-color: var(--comp-surface-2);
     border: var(--border-width-2) solid var(--comp-border);
     border-radius: var(--corner-radius-2);
     box-shadow: var(--shadow-2);
     overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .stateBox {

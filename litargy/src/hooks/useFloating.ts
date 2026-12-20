@@ -99,11 +99,12 @@ export const useFloating = ({
         const openUpward = spaceBelow < requiredHeight && spaceAbove > spaceBelow;
 
         const inModal = Boolean(anchor.closest('[aria-modal="true"]'));
+        const availableHeight = Math.max(0, openUpward ? spaceAbove : spaceBelow);
         const nextStyle: CSSProperties = {
             position: "fixed",
             visibility: "visible",
             zIndex: (inModal ? "calc(var(--z-modal) + 20)" : "var(--z-dropdown)") as unknown as number,
-            maxHeight: `${Math.max(8 * rootPx, Math.min(maxPx, openUpward ? spaceAbove : spaceBelow))}px`
+            maxHeight: `${Math.min(maxPx, availableHeight)}px`
         };
 
         if (align === "end") {

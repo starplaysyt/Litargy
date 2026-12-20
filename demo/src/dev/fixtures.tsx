@@ -3,10 +3,12 @@ import {
     ColorArea,
     ColorInputs,
     ColorSlider,
+    ComboBox,
     type HsvaColor,
     type NavigationRouteNode,
     ObjectTable,
     type ObjectTableColumn,
+    useArrayDataProvider,
     useTableDataProvider
 } from "litargy";
 import {ObjectTable as SourceObjectTable} from "../../../litargy/src/components/ObjectTable/ObjectTable";
@@ -37,8 +39,17 @@ export const previewNavigationNodes: NavigationRouteNode[] = [
 ];
 export const options = ["North", "South", "East", "West"];
 export const selectOptions = [{value: "one", label: "One"}, {value: "two", label: "Two"}];
-export const fetchOptions = async () => options;
-export const fetchIdentifiedOptions = async () => [{id: 1, label: "North"}, {id: 2, label: "South"}];
+const previewComboItems = [
+    {code: "north", name: "North"},
+    {code: "south", name: "South"},
+    {code: "east", name: "East"},
+    {code: "west", name: "West"}
+];
+export const PreviewComboBox = () => {
+    const dataProvider = useArrayDataProvider(previewComboItems);
+    return <div style={{width: "24rem"}}><ComboBox dataProvider={dataProvider} getItemText={(item) => item.name}
+                                                  defaultValue="North" placeholder="Choose a region"/></div>;
+};
 export const hsva: HsvaColor = {h: 45, s: 70, v: 90, a: 1};
 export const noop = () => {
 };

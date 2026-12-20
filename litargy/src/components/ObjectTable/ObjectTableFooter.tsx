@@ -1,5 +1,6 @@
 import clsx from "clsx";
-import type {ReactNode} from "react";
+import {useMemo, type ReactNode} from "react";
+import {useArrayDataProvider} from "../../hooks/useArrayDataProvider";
 import {Button} from "../Button/Button";
 import {ComboBox} from "../ComboBox/ComboBox";
 import {useObjectTableContext} from "./ObjectTableContext";
@@ -54,6 +55,8 @@ export const ObjectTableFooter = ({
         setPage,
         setPageSize
     } = useObjectTableContext();
+    const pageSizeItems = useMemo(() => pageSizeOptions.map((value) => ({value, label: String(value)})), [pageSizeOptions]);
+    const pageSizeProvider = useArrayDataProvider(pageSizeItems);
 
     const startItem = totalCount === 0 ? 0 : (page - 1) * pageSize + 1;
     const endItem = totalCount === 0 ? 0 : Math.min(totalCount, page * pageSize);
@@ -126,16 +129,13 @@ export const ObjectTableFooter = ({
                 {showPageSize && (
                     <div className={styles.pageSizeBox}>
                         <ComboBox
+                            dataProvider={pageSizeProvider}
+                            getItemText={(option) => option.label}
                             disabled={loading}
                             value={String(pageSize)}
+                            selectedIndex={pageSizeItems.findIndex((option) => option.value === pageSize)}
                             isInputAllowed={false}
-                            onGetData={async () => pageSizeOptions.map(String)}
-                            onChange={(next) => {
-                                const parsed = Number(next);
-                                if (Number.isFinite(parsed) && parsed > 0) {
-                                    setPageSize(parsed);
-                                }
-                            }}
+                            onSelect={(_, option) => setPageSize(option.value)}
                         />
                     </div>
                 )}

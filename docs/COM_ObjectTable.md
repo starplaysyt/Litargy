@@ -36,7 +36,8 @@ separate provider instance per table. The `columns` array uses `ObjectTableColum
 its own actions. `caption` defaults to the key; `mode` defaults to `default`, and supports `default`, `doubled`, `fill`,
 `hidden`; `isInput` defaults to false. `editor` selects `text`, `number`, `date`, or `comboBox`; omitting it preserves
 the original text editor and its `formatInput` / `parseInput` support. Editor parameters mirror the relevant Litargy
-input. `comboBox.onGetData(record)` returns identified `{ id, label }` options. `editor.codec` provides
+input. `comboBox.onGetData(record)` returns identified `{ id, label }` options. This table-cell editor is a separate inline picker
+that renders `FloatingList` directly; it is not the public generic `ComboBox<TItem>` component. `editor.codec` provides
 `toInput(value, record)` and `fromInput(value, record)` for translating field values. Column types are keyed to the
 selected field; a codec is required when the editor value type and field type differ. Conversion errors are shown in the
 cell and do not commit an edit.

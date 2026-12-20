@@ -129,5 +129,7 @@ React `useSyncExternalStore` from the existing React peer dependency. No additio
 - Query-key correctness is the caller's responsibility. Different queries that return the same key intentionally
   share cached pages.
 - The array adapter follows reference replacement and does not detect in-place mutations.
-- `ComboBox` remains on its existing data callback API; this system is demonstrated independently and can be integrated
-  into consumers in a separately scoped change.
+- `ComboBox<TItem>` consumes `ArrayDataProvider<TItem>`, `FullDataProvider<readonly TItem[]>`, or
+  `PagedDataProvider<TItem, string>`. It subscribes through `useDataProvider`, locally filters full arrays by the
+  display-text callback, and passes string queries to paged providers. Non-string paged query contracts should be adapted
+  at the application boundary.

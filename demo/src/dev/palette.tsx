@@ -9,7 +9,6 @@ import {
     ColorInputs,
     ColorPicker,
     ColorSlider,
-    ComboBox,
     DateCalendar,
     DateInput,
     DateTimeInput,
@@ -66,8 +65,6 @@ import {
     TopBar,
     TopNavLayout
 } from "litargy";
-import {StringComboBox} from "../../../litargy/src/components/ComboBox/StringComboBox";
-import {OptionComboBox} from "../../../litargy/src/components/ComboBox/OptionComboBox";
 import {ObjectTableCell} from "../../../litargy/src/components/ObjectTable/ObjectTableCell";
 import {ObjectTableCellEditor} from "../../../litargy/src/components/ObjectTable/ObjectTableCellEditor";
 import {TableInput} from "../../../litargy/src/components/ObjectTable/TableInput";
@@ -75,14 +72,13 @@ import {StagedModalCards} from "../../../litargy/src/components/StagedModal/Stag
 import {Modal as SourceModal} from "../../../litargy/src/components/Modal/Modal";
 import {
     columns,
-    fetchIdentifiedOptions,
-    fetchOptions,
     hsva,
     noop,
     options,
     PreviewColorArea,
     PreviewColorInputs,
     PreviewColorSlider,
+    PreviewComboBox,
     PreviewInputRefs,
     PreviewSourceTable,
     PreviewTable,
@@ -135,8 +131,7 @@ export const PaletteTree = () => (
                                                                 placeholder="Email"/></Variant></Component>
             <Component name="InputLabel"><Variant><InputLabel label="Name" tag="required"><TextInput
                 placeholder="Enter a name"/></InputLabel></Variant></Component>
-            <Component name="ComboBox"><Variant><ComboBox onGetData={fetchOptions}
-                                                          placeholder="Choose a region"/></Variant></Component>
+            <Component name="ComboBox"><Variant><PreviewComboBox/></Variant></Component>
             <Component name="FloatingList"><Variant><FloatingList stage="success" values={options}
                                                                   initialSelected="North"/></Variant></Component>
             <Component name="SegmentedControl"><Variant><SegmentedControl options={selectOptions}
@@ -277,11 +272,6 @@ export const PaletteTree = () => (
                 dataProvider={provider} columns={columns} title="People"/>}</PreviewTableData></Variant></Component>
         </Category>
         <Category name="Internal components">
-            <Component name="StringComboBox"><Variant><StringComboBox onGetData={fetchOptions}
-                                                                      placeholder="Choose a region"/></Variant></Component>
-            <Component name="OptionComboBox"><Variant><OptionComboBox optionsMode="objects"
-                                                                      onGetData={fetchIdentifiedOptions}
-                                                                      placeholder="Choose a region"/></Variant></Component>
             <Component name="ObjectTableCell"><Variant><PreviewSourceTable><ObjectTableCell record={rows[0]} column={{
                 key: "name",
                 caption: "Name",

@@ -255,6 +255,7 @@ export const ObjectTableCellEditor = ({
                     inputRef.current?.focus();
                 }}/>}
             {editor?.type === "comboBox" && <FloatingList itemType="option" stage={stage} values={shownOptions}
+                                                          maxHeight={floatingStyle.maxHeight}
                                                           initialSelected={selectedRef.current ?? undefined}
                                                           emptyText={query !== null ? "No matching options" : undefined}
                                                           {...(query !== null ? {selected: stage === "success" ? findUniqueExactOption(optionsRef.current, query)?.id : undefined} : {})}
