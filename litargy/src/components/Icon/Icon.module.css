@@ -1,14 +1,14 @@
 /*noinspection CssUnresolvedCustomProperty*/
 .icon {
-  display: inline-block;
-  flex-shrink: 0;
-  background-color: var(--comp-text);
-  mask-image: var(--icon-src);
-  mask-repeat: no-repeat;
-  mask-position: center;
-  mask-size: contain;
-  -webkit-mask-image: var(--icon-src);
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  -webkit-mask-size: contain;
+    display: inline-block;
+    flex-shrink: 0;
+    background-color: var(--comp-text);
+    mask-image: var(--icon-src);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    -webkit-mask-image: var(--icon-src);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
 }

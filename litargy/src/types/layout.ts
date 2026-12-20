@@ -1,5 +1,5 @@
-import type { IconToken } from "../components/Icon/iconRegistry";
-import type { Variant } from "./variant";
+import type {IconToken} from "../components/Icon/iconRegistry";
+import type {Variant} from "./variant";
 
 /** Spacing token keys matching `--space-1` through `--space-6` in theme.css (`"0"` disables spacing). */
 export type SpaceToken = "0" | "1" | "2" | "3" | "4" | "5" | "6";
@@ -45,22 +45,22 @@ export type SidebarResponsiveMode = "full" | "compact" | "hidden";
 
 /** Configuration object describing a navigation link or action item inside TopBar or Sidebar. */
 export type NavItemConfig = {
-  id?: string;
-  label: string;
-  to?: string;
-  end?: boolean;
-  icon?: IconToken;
-  badge?: string;
-  badgeVariant?: Variant;
-  active?: boolean;
-  disabled?: boolean;
-  onClick?: () => void;
-  children?: NavItemConfig[];
+    id?: string;
+    label: string;
+    to?: string;
+    end?: boolean;
+    icon?: IconToken;
+    badge?: string;
+    badgeVariant?: Variant;
+    active?: boolean;
+    disabled?: boolean;
+    onClick?: () => void;
+    children?: NavItemConfig[];
 };
 
 /** Configuration object describing a titled group of navigation items inside Sidebar. */
 export type NavGroupConfig = {
-  id?: string;
-  title?: string;
-  items: NavItemConfig[];
+    id?: string;
+    title?: string;
+    items: NavItemConfig[];
 };

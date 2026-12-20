@@ -10,6 +10,7 @@ createRoot(document.getElementById("root")!).render(
     <StrictMode>
         <BrowserRouter>
             <DevSupport ComponentPreviews={ComponentPreviews}
+                        devmode={import.meta.env.DEV && new URLSearchParams(window.location.search).get("reactBuddy") === "1" ? true : undefined}
                         useInitialHook={useInitial}
             >
                 <App/>

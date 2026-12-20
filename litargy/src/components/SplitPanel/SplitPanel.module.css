@@ -1,42 +1,42 @@
 .root {
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
-  display: flex;
-  overflow: hidden;
+    width: 100%;
+    height: 100%;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
 }
 
 .orientation-horizontal {
-  flex-direction: row;
-  align-items: stretch;
+    flex-direction: row;
+    align-items: stretch;
 }
 
 .orientation-vertical {
-  flex-direction: column;
-  align-items: stretch;
+    flex-direction: column;
+    align-items: stretch;
 }
 
 .pane {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  transition: none;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    transition: none;
 }
 
 .pane > :only-child {
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
 }
 
 .paneCollapsed {
-  pointer-events: none;
+    pointer-events: none;
 }
 
 .dragging {
-  user-select: none;
+    user-select: none;
 }

@@ -1,39 +1,39 @@
 .input {
-  width: 100%;
-  display: block;
-  font: var(--font-base);
-  border-style: solid;
-  border-color: var(--comp-border);
-  background-color: var(--comp-surface-2);
-  color: var(--comp-surface-text);
-  outline: none;
-  transition: all var(--transition-normal);
+    width: 100%;
+    display: block;
+    font: var(--font-base);
+    border-style: solid;
+    border-color: var(--comp-border);
+    background-color: var(--comp-surface-2);
+    color: var(--comp-surface-text);
+    outline: none;
+    transition: all var(--transition-normal);
 }
 
 .input::placeholder {
-  color: var(--comp-text-dim);
-  opacity: 1;
+    color: var(--comp-text-dim);
+    opacity: 1;
 }
 
 .input:hover:not(:disabled):not(:read-only) {
-  border-color: var(--comp-border-hover);
+    border-color: var(--comp-border-hover);
 }
 
 .input:focus:not(:disabled):not(:read-only) {
-  border-color: var(--comp-border-focus);
-  box-shadow: 0 0 0 var(--border-glow-width) var(--comp-glow);
+    border-color: var(--comp-border-focus);
+    box-shadow: 0 0 0 var(--border-glow-width) var(--comp-glow);
 }
 
 .input:read-only:not(:disabled) {
-  cursor: default;
-  background-color: var(--comp-surface);
-  color: var(--comp-text-dim);
+    cursor: default;
+    background-color: var(--comp-surface);
+    color: var(--comp-text-dim);
 }
 
 .input:disabled {
-  background-color: var(--comp-disabled-bg);
-  border-color: var(--comp-disabled-border);
-  color: var(--comp-disabled-text);
-  opacity: var(--opacity-disabled);
-  cursor: not-allowed;
+    background-color: var(--comp-disabled-bg);
+    border-color: var(--comp-disabled-border);
+    color: var(--comp-disabled-text);
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
 }

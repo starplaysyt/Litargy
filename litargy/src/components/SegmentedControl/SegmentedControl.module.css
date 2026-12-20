@@ -1,79 +1,78 @@
 .root {
-  display: inline-grid;
-  align-items: stretch;
-  min-width: 0;
-  user-select: none;
+    display: inline-grid;
+    align-items: stretch;
+    min-width: 0;
+    user-select: none;
 }
 
 .fullWidth {
-  width: 100%;
-  display: grid;
+    width: 100%;
+    display: grid;
 }
 
 .autoRow {
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
 }
 
 .fixedGrid {
-  grid-auto-flow: row;
+    grid-auto-flow: row;
 }
 
 .size-1 {
-  --seg-height: var(--size-control-1);
-  --seg-pad-x: var(--button-padding-x-1);
-  --seg-gap: var(--gap-1);
-  --seg-radius: var(--corner-radius-3);
+    --seg-height: var(--size-control-1);
+    --seg-pad-x: var(--button-padding-x-1);
+    --seg-gap: var(--gap-1);
+    --seg-radius: var(--corner-radius-3);
 }
 
 .size-2 {
-  --seg-height: var(--size-control-2);
-  --seg-pad-x: var(--button-padding-x-2);
-  --seg-gap: var(--gap-2);
-  --seg-radius: var(--corner-radius-2);
+    --seg-height: var(--size-control-2);
+    --seg-pad-x: var(--button-padding-x-2);
+    --seg-gap: var(--gap-2);
+    --seg-radius: var(--corner-radius-2);
 }
 
 .size-3 {
-  --seg-height: var(--size-control-3);
-  --seg-pad-x: var(--button-padding-x-3);
-  --seg-gap: var(--gap-2);
-  --seg-radius: var(--corner-radius-2);
+    --seg-height: var(--size-control-3);
+    --seg-pad-x: var(--button-padding-x-3);
+    --seg-gap: var(--gap-2);
+    --seg-radius: var(--corner-radius-2);
 }
 
 .appearance-joined {
-  padding: 0.3rem;
-  gap: 0.3rem;
-  background-color: var(--comp-surface);
-  border: var(--border-width-2) solid var(--comp-border);
-  border-radius: var(--seg-radius);
+    padding: 0.3rem;
+    gap: 0.3rem;
+    background-color: var(--comp-surface);
+    border: var(--border-width-2) solid var(--comp-border);
+    border-radius: var(--seg-radius);
 }
 
 .appearance-separated {
-  gap: var(--gap-2);
+    gap: var(--gap-2);
 }
 
 .appearance-underline {
-  gap: var(--gap-1);
+    gap: var(--gap-1);
 }
 
 .option {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--seg-gap);
-  min-width: 0;
-  min-height: var(--seg-height);
-  padding: 0 var(--seg-pad-x);
-  border: var(--border-width-2) solid transparent;
-  border-radius: calc(var(--seg-radius) - 0.2rem);
-  background-color: transparent;
-  color: var(--comp-text-muted);
-  --comp-text: var(--comp-text-muted);
-  cursor: pointer;
-  text-align: left;
-  transition:
-    background-color var(--transition-fast),
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--seg-gap);
+    min-width: 0;
+    min-height: var(--seg-height);
+    padding: 0 var(--seg-pad-x);
+    border: var(--border-width-2) solid transparent;
+    border-radius: calc(var(--seg-radius) - 0.2rem);
+    background-color: transparent;
+    color: var(--comp-text-muted);
+    --comp-text: var(--comp-text-muted);
+    cursor: pointer;
+    text-align: left;
+    transition: background-color var(--transition-fast),
     border-color var(--transition-fast),
     color var(--transition-fast),
     box-shadow var(--transition-fast),
@@ -81,140 +80,140 @@
 }
 
 .optionWithDescription {
-  align-items: flex-start;
-  justify-content: flex-start;
-  padding: var(--space-2) var(--seg-pad-x);
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: var(--space-2) var(--seg-pad-x);
 }
 
 .optionWithDescription .optionIcon {
-  margin-top: 0.2rem;
+    margin-top: 0.2rem;
 }
 
 .optionIconOnly {
-  min-width: var(--seg-height);
-  padding: 0 var(--space-2);
+    min-width: var(--seg-height);
+    padding: 0 var(--space-2);
 }
 
 .option:focus-visible {
-  outline: none;
-  border-color: var(--comp-border-focus);
-  box-shadow: var(--shadow-focus);
-  z-index: 1;
+    outline: none;
+    border-color: var(--comp-border-focus);
+    box-shadow: var(--shadow-focus);
+    z-index: 1;
 }
 
 .root:not(.readOnly) .option:active:not(:disabled) {
-  transform: translateY(var(--press-offset));
+    transform: translateY(var(--press-offset));
 }
 
 .optionText {
-  display: grid;
-  gap: var(--gap-half);
-  min-width: 0;
+    display: grid;
+    gap: var(--gap-half);
+    min-width: 0;
 }
 
 .optionLabel {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-weight: var(--font-weight-semibold);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: var(--font-weight-semibold);
 }
 
 .optionDescription {
-  color: var(--comp-text-dim);
-  line-height: 1.35;
+    color: var(--comp-text-dim);
+    line-height: 1.35;
 }
 
 .appearance-joined .option:hover:not(:disabled):not(.optionSelected) {
-  background-color: var(--comp-surface-hover);
-  color: var(--comp-surface-text);
-  --comp-text: var(--comp-surface-text);
+    background-color: var(--comp-surface-hover);
+    color: var(--comp-surface-text);
+    --comp-text: var(--comp-surface-text);
 }
 
 .appearance-joined .optionSelected {
-  background-color: var(--comp-selection-bg);
-  color: var(--comp-selection-text);
-  --comp-text: var(--comp-selection-text);
+    background-color: var(--comp-selection-bg);
+    color: var(--comp-selection-text);
+    --comp-text: var(--comp-selection-text);
 }
 
 .appearance-joined .optionSelected .optionDescription {
-  color: var(--comp-selection-text);
-  opacity: 0.8;
+    color: var(--comp-selection-text);
+    opacity: 0.8;
 }
 
 .appearance-separated .option {
-  border-radius: var(--seg-radius);
-  background-color: var(--comp-surface-2);
-  border-color: var(--comp-border);
-  color: var(--comp-surface-text);
-  --comp-text: var(--comp-surface-text);
+    border-radius: var(--seg-radius);
+    background-color: var(--comp-surface-2);
+    border-color: var(--comp-border);
+    color: var(--comp-surface-text);
+    --comp-text: var(--comp-surface-text);
 }
 
 .appearance-separated .option:hover:not(:disabled):not(.optionSelected) {
-  background-color: var(--comp-surface-hover);
-  border-color: var(--comp-border-hover);
+    background-color: var(--comp-surface-hover);
+    border-color: var(--comp-border-hover);
 }
 
 .appearance-separated .optionSelected {
-  background-color: var(--comp-selection-bg);
-  border-color: var(--comp-selection-bg);
-  color: var(--comp-selection-text);
-  --comp-text: var(--comp-selection-text);
+    background-color: var(--comp-selection-bg);
+    border-color: var(--comp-selection-bg);
+    color: var(--comp-selection-text);
+    --comp-text: var(--comp-selection-text);
 }
 
 .appearance-separated .optionSelected .optionDescription {
-  color: var(--comp-selection-text);
-  opacity: 0.8;
+    color: var(--comp-selection-text);
+    opacity: 0.8;
 }
 
 .appearance-underline .option {
-  border-radius: var(--seg-radius) var(--seg-radius) 0 0;
-  border-color: transparent;
-  border-bottom-color: var(--comp-divider);
+    border-radius: var(--seg-radius) var(--seg-radius) 0 0;
+    border-color: transparent;
+    border-bottom-color: var(--comp-divider);
 }
 
 .appearance-underline .option::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(var(--border-width-2) * -1);
-  height: var(--border-width-1);
-  background-color: transparent;
-  transition: background-color var(--transition-fast);
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--border-width-2) * -1);
+    height: var(--border-width-1);
+    background-color: transparent;
+    transition: background-color var(--transition-fast);
 }
 
 .appearance-underline .option:hover:not(:disabled):not(.optionSelected) {
-  background-color: var(--comp-surface-hover);
-  color: var(--comp-surface-text);
-  --comp-text: var(--comp-surface-text);
+    background-color: var(--comp-surface-hover);
+    color: var(--comp-surface-text);
+    --comp-text: var(--comp-surface-text);
 }
 
 .appearance-underline .optionSelected {
-  background-color: var(--comp-soft);
-  color: var(--comp-selection-bg);
-  --comp-text: var(--comp-selection-bg);
+    background-color: var(--comp-soft);
+    color: var(--comp-selection-bg);
+    --comp-text: var(--comp-selection-bg);
 }
 
 .appearance-underline .optionSelected::after {
-  background-color: var(--comp-selection-bg);
+    background-color: var(--comp-selection-bg);
 }
 
 .option:disabled {
-  cursor: not-allowed;
-  opacity: var(--opacity-disabled);
-  color: var(--comp-disabled-text);
-  --comp-text: var(--comp-disabled-text);
+    cursor: not-allowed;
+    opacity: var(--opacity-disabled);
+    color: var(--comp-disabled-text);
+    --comp-text: var(--comp-disabled-text);
 }
 
 .appearance-separated .option:disabled {
-  background-color: var(--comp-disabled-bg);
-  border-color: var(--comp-disabled-border);
+    background-color: var(--comp-disabled-bg);
+    border-color: var(--comp-disabled-border);
 }
 
 .readOnly .option {
-  cursor: default;
+    cursor: default;
 }
 
 .disabled {
-  opacity: var(--opacity-disabled);
+    opacity: var(--opacity-disabled);
 }

@@ -1,13 +1,18 @@
 # COM_Stack
 
 ## 1. Purpose & Responsibility (Single Responsibility)
-`Stack` is a one-dimensional flex layout container (`direction="row" | "column"`) responsible purely for child spacing (`gap`), alignment (`align`), justification (`justify`), wrapping (`wrap`), and full-width stretching (`fullWidth`).
+
+`Stack` is a one-dimensional flex layout container (`direction="row" | "column"`) responsible purely for child spacing
+(`gap`), alignment (`align`), justification (`justify`), wrapping (`wrap`), and full-width stretching (`fullWidth`).
 It does **not** render backgrounds, borders, or shadows (compose with `Panel` when surface styling is needed).
 
 ## 2. Decomposition Map
-- **`Stack` (`Stack.tsx` + `Stack.module.css`)** — Renders a flex container mapped to `--space-1..6` gap tokens and semantic HTML container tags.
+
+- **`Stack` (`Stack.tsx` + `Stack.module.css`)** — Renders a flex container mapped to `--space-1..6` gap tokens and
+  semantic HTML container tags.
 
 ## 3. Props & Types (`ComponentProps`)
+
 ```ts
 export type StackProps = {
   children: ReactNode;
@@ -23,15 +28,18 @@ export type StackProps = {
 ```
 
 ## 4. Visual & Styling Contract
+
 - **CSS Module:** `litargy/src/components/Stack/Stack.module.css`
 - **Theme tokens consumed (`theme.css`):** `--space-1..6`
 
 ## 5. Compatibility Matrix
-| Context | Behavior | Notes |
-| :--- | :--- | :--- |
+
+| Context                              | Behavior                                                                          | Notes                                                   |
+|:-------------------------------------|:----------------------------------------------------------------------------------|:--------------------------------------------------------|
 | Inside `Panel` / `Section` / `Modal` | `min-width: 0` prevents flex items like truncated `HeaderLabel` from overflowing. | Combine with `wrap` for responsive button/badge groups. |
 
 ## 6. Usage Examples & Interaction Capabilities
+
 ```tsx
 import { Stack, Button } from "litargy";
 
@@ -42,5 +50,6 @@ import { Stack, Button } from "litargy";
 ```
 
 ## 7. Dependencies
+
 - **External:** `react`, `clsx`.
 - **Internal Litargy:** `src/types/layout.ts`, `styles/theme.css`, `dist/style.css`.

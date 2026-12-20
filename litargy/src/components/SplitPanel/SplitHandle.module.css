@@ -1,177 +1,174 @@
 .handle {
-  position: relative;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  user-select: none;
-  touch-action: none;
-  outline: none;
-  z-index: 2;
-  transition: background-color var(--transition-fast);
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    touch-action: none;
+    outline: none;
+    z-index: 2;
+    transition: background-color var(--transition-fast);
 }
 
 .orientation-horizontal {
-  width: 0.8rem;
-  height: 100%;
-  cursor: col-resize;
+    width: 0.8rem;
+    height: 100%;
+    cursor: col-resize;
 }
 
 .orientation-vertical {
-  width: 100%;
-  height: 0.8rem;
-  cursor: row-resize;
+    width: 100%;
+    height: 0.8rem;
+    cursor: row-resize;
 }
 
 .appearance-line.orientation-horizontal {
-  width: 0.6rem;
+    width: 0.6rem;
 }
 
 .appearance-line.orientation-vertical {
-  height: 0.6rem;
+    height: 0.6rem;
 }
 
 .appearance-gutter {
-  background-color: var(--comp-surface);
+    background-color: var(--comp-surface);
 }
 
 .appearance-gutter.orientation-horizontal {
-  width: 1.0rem;
-  border-left: var(--border-width-2) solid var(--comp-divider);
-  border-right: var(--border-width-2) solid var(--comp-divider);
+    width: 1.0rem;
+    border-left: var(--border-width-2) solid var(--comp-divider);
+    border-right: var(--border-width-2) solid var(--comp-divider);
 }
 
 .appearance-gutter.orientation-vertical {
-  height: 1.0rem;
-  border-top: var(--border-width-2) solid var(--comp-divider);
-  border-bottom: var(--border-width-2) solid var(--comp-divider);
+    height: 1.0rem;
+    border-top: var(--border-width-2) solid var(--comp-divider);
+    border-bottom: var(--border-width-2) solid var(--comp-divider);
 }
 
 .line {
-  position: absolute;
-  background-color: var(--comp-divider);
-  pointer-events: none;
-  transition:
-    background-color var(--transition-fast),
+    position: absolute;
+    background-color: var(--comp-divider);
+    pointer-events: none;
+    transition: background-color var(--transition-fast),
     box-shadow var(--transition-fast);
 }
 
 .orientation-horizontal .line {
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: var(--border-width-2);
-  transform: translateX(-50%);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: var(--border-width-2);
+    transform: translateX(-50%);
 }
 
 .orientation-vertical .line {
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: var(--border-width-2);
-  transform: translateY(-50%);
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: var(--border-width-2);
+    transform: translateY(-50%);
 }
 
 .appearance-gutter .line {
-  opacity: 0;
+    opacity: 0;
 }
 
 .grip {
-  position: relative;
-  border-radius: var(--corner-radius-pill);
-  background-color: var(--comp-border-hover);
-  pointer-events: none;
-  transition:
-    background-color var(--transition-fast),
+    position: relative;
+    border-radius: var(--corner-radius-pill);
+    background-color: var(--comp-border-hover);
+    pointer-events: none;
+    transition: background-color var(--transition-fast),
     transform var(--transition-fast);
 }
 
 .orientation-horizontal .grip {
-  width: 0.3rem;
-  height: 2.6rem;
+    width: 0.3rem;
+    height: 2.6rem;
 }
 
 .orientation-vertical .grip {
-  width: 2.6rem;
-  height: 0.3rem;
+    width: 2.6rem;
+    height: 0.3rem;
 }
 
 .handle:hover .line,
 .handle:focus-visible .line,
 .dragging .line {
-  background-color: var(--comp-border-focus);
-  box-shadow: 0 0 0.6rem var(--comp-glow);
+    background-color: var(--comp-border-focus);
+    box-shadow: 0 0 0.6rem var(--comp-glow);
 }
 
 .handle:hover .grip,
 .handle:focus-visible .grip,
 .dragging .grip {
-  background-color: var(--comp-border-focus);
+    background-color: var(--comp-border-focus);
 }
 
 .handle:focus-visible {
-  box-shadow: inset 0 0 0 var(--border-width-2) var(--comp-border-focus);
+    box-shadow: inset 0 0 0 var(--border-width-2) var(--comp-border-focus);
 }
 
 .collapseActions {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  gap: var(--gap-half);
+    position: relative;
+    z-index: 3;
+    display: flex;
+    gap: var(--gap-half);
 }
 
 .orientation-horizontal .collapseActions {
-  flex-direction: column;
+    flex-direction: column;
 }
 
 .orientation-vertical .collapseActions {
-  flex-direction: row;
+    flex-direction: row;
 }
 
 .collapseButton {
-  width: 1.4rem;
-  height: 1.4rem;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--corner-radius-full);
-  border: var(--border-width-2) solid var(--comp-border);
-  background-color: var(--comp-surface-elevated);
-  color: var(--comp-surface-text);
-  cursor: pointer;
-  opacity: 0.85;
-  transition:
-    opacity var(--transition-fast),
+    width: 1.4rem;
+    height: 1.4rem;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--corner-radius-full);
+    border: var(--border-width-2) solid var(--comp-border);
+    background-color: var(--comp-surface-elevated);
+    color: var(--comp-surface-text);
+    cursor: pointer;
+    opacity: 0.85;
+    transition: opacity var(--transition-fast),
     border-color var(--transition-fast),
     background-color var(--transition-fast);
 }
 
 .collapseButton:hover {
-  opacity: 1;
-  border-color: var(--comp-border-focus);
-  background-color: var(--comp-surface-hover);
+    opacity: 1;
+    border-color: var(--comp-border-focus);
+    background-color: var(--comp-surface-hover);
 }
 
 .chevron {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-right: 0.15rem solid currentColor;
-  border-bottom: 0.15rem solid currentColor;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 0.15rem solid currentColor;
+    border-bottom: 0.15rem solid currentColor;
 }
 
 .chevronRight {
-  transform: translateX(-0.1rem) rotate(-45deg);
+    transform: translateX(-0.1rem) rotate(-45deg);
 }
 
 .chevronLeft {
-  transform: translateX(0.1rem) rotate(135deg);
+    transform: translateX(0.1rem) rotate(135deg);
 }
 
 .chevronDown {
-  transform: translateY(-0.1rem) rotate(45deg);
+    transform: translateY(-0.1rem) rotate(45deg);
 }
 
 .chevronUp {
-  transform: translateY(0.1rem) rotate(-135deg);
+    transform: translateY(0.1rem) rotate(-135deg);
 }

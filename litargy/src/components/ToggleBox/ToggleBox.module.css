@@ -1,279 +1,277 @@
 .wrapper {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--gap-2);
-  cursor: pointer;
-  user-select: none;
-  color: var(--comp-surface-text);
-  vertical-align: middle;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-2);
+    cursor: pointer;
+    user-select: none;
+    color: var(--comp-surface-text);
+    vertical-align: middle;
 }
 
 .withText {
-  align-items: flex-start;
+    align-items: flex-start;
 }
 
 .labelLeft {
-  flex-direction: row-reverse;
-  justify-content: space-between;
+    flex-direction: row-reverse;
+    justify-content: space-between;
 }
 
 .fullWidth {
-  width: 100%;
-  justify-content: space-between;
+    width: 100%;
+    justify-content: space-between;
 }
 
 .control {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
 .nativeInput {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: inherit;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
 }
 
 .track {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  border-radius: var(--corner-radius-pill);
-  border: var(--border-width-2) solid var(--comp-border);
-  background-color: var(--comp-surface-2);
-  transition:
-    background-color var(--transition-fast),
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--corner-radius-pill);
+    border: var(--border-width-2) solid var(--comp-border);
+    background-color: var(--comp-surface-2);
+    transition: background-color var(--transition-fast),
     border-color var(--transition-fast),
     box-shadow var(--transition-fast);
 }
 
 .size-1 {
-  --toggle-width: 3.4rem;
-  --toggle-height: 1.8rem;
-  --toggle-pad: 0.2rem;
-  --toggle-thumb: 1.2rem;
-  --toggle-shift: 1.6rem;
+    --toggle-width: 3.4rem;
+    --toggle-height: 1.8rem;
+    --toggle-pad: 0.2rem;
+    --toggle-thumb: 1.2rem;
+    --toggle-shift: 1.6rem;
 }
 
 .size-2 {
-  --toggle-width: 4.0rem;
-  --toggle-height: 2.2rem;
-  --toggle-pad: 0.2rem;
-  --toggle-thumb: 1.6rem;
-  --toggle-shift: 1.8rem;
+    --toggle-width: 4.0rem;
+    --toggle-height: 2.2rem;
+    --toggle-pad: 0.2rem;
+    --toggle-thumb: 1.6rem;
+    --toggle-shift: 1.8rem;
 }
 
 .size-3 {
-  --toggle-width: 4.8rem;
-  --toggle-height: 2.6rem;
-  --toggle-pad: 0.2rem;
-  --toggle-thumb: 2.0rem;
-  --toggle-shift: 2.2rem;
+    --toggle-width: 4.8rem;
+    --toggle-height: 2.6rem;
+    --toggle-pad: 0.2rem;
+    --toggle-thumb: 2.0rem;
+    --toggle-shift: 2.2rem;
 }
 
 .track {
-  width: var(--toggle-width);
-  height: var(--toggle-height);
-  padding: var(--toggle-pad);
+    width: var(--toggle-width);
+    height: var(--toggle-height);
+    padding: var(--toggle-pad);
 }
 
 .wrapper:hover:not(.disabled):not(.readOnly) .track {
-  border-color: var(--comp-border-focus);
+    border-color: var(--comp-border-focus);
 }
 
 .nativeInput:focus-visible + .track {
-  border-color: var(--comp-border-focus);
-  box-shadow: var(--shadow-focus);
+    border-color: var(--comp-border-focus);
+    box-shadow: var(--shadow-focus);
 }
 
 .trackChecked {
-  background-color: var(--comp-selection-bg);
-  border-color: var(--comp-selection-bg);
+    background-color: var(--comp-selection-bg);
+    border-color: var(--comp-selection-bg);
 }
 
 .wrapper:hover:not(.disabled):not(.readOnly) .trackChecked {
-  background-color: var(--comp-selection-bg-hover);
-  border-color: var(--comp-selection-bg-hover);
+    background-color: var(--comp-selection-bg-hover);
+    border-color: var(--comp-selection-bg-hover);
 }
 
 .indicators {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  pointer-events: none;
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    pointer-events: none;
 }
 
 .indicatorSlot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: opacity var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity var(--transition-fast);
 }
 
 .indicatorOn {
-  opacity: 0;
-  --comp-text: var(--comp-selection-text);
+    opacity: 0;
+    --comp-text: var(--comp-selection-text);
 }
 
 .indicatorOff {
-  opacity: 0.85;
-  --comp-text: var(--comp-text-dim);
+    opacity: 0.85;
+    --comp-text: var(--comp-text-dim);
 }
 
 .trackChecked .indicatorOn {
-  opacity: 0.95;
+    opacity: 0.95;
 }
 
 .trackChecked .indicatorOff {
-  opacity: 0;
+    opacity: 0;
 }
 
 .size-1 .trackIcon {
-  width: 0.9rem;
-  height: 0.9rem;
+    width: 0.9rem;
+    height: 0.9rem;
 }
 
 .size-2 .trackIcon {
-  width: 1.0rem;
-  height: 1.0rem;
+    width: 1.0rem;
+    height: 1.0rem;
 }
 
 .size-3 .trackIcon {
-  width: 1.2rem;
-  height: 1.2rem;
+    width: 1.2rem;
+    height: 1.2rem;
 }
 
 .onBar {
-  border-radius: var(--corner-radius-pill);
-  background-color: var(--comp-selection-text);
+    border-radius: var(--corner-radius-pill);
+    background-color: var(--comp-selection-text);
 }
 
 .size-1 .onBar {
-  width: 0.15rem;
-  height: 0.6rem;
+    width: 0.15rem;
+    height: 0.6rem;
 }
 
 .size-2 .onBar {
-  width: 0.15rem;
-  height: 0.7rem;
+    width: 0.15rem;
+    height: 0.7rem;
 }
 
 .size-3 .onBar {
-  width: 0.2rem;
-  height: 0.85rem;
+    width: 0.2rem;
+    height: 0.85rem;
 }
 
 .offRing {
-  border-radius: var(--corner-radius-full);
-  border: 0.15rem solid var(--comp-text-dim);
+    border-radius: var(--corner-radius-full);
+    border: 0.15rem solid var(--comp-text-dim);
 }
 
 .size-1 .offRing {
-  width: 0.55rem;
-  height: 0.55rem;
+    width: 0.55rem;
+    height: 0.55rem;
 }
 
 .size-2 .offRing {
-  width: 0.65rem;
-  height: 0.65rem;
+    width: 0.65rem;
+    height: 0.65rem;
 }
 
 .size-3 .offRing {
-  width: 0.8rem;
-  height: 0.8rem;
+    width: 0.8rem;
+    height: 0.8rem;
 }
 
 .thumb {
-  position: relative;
-  z-index: 1;
-  width: var(--toggle-thumb);
-  height: var(--toggle-thumb);
-  border-radius: var(--corner-radius-full);
-  background-color: var(--comp-surface-text);
-  box-shadow: var(--shadow-1);
-  transition:
-    transform var(--transition-fast),
+    position: relative;
+    z-index: 1;
+    width: var(--toggle-thumb);
+    height: var(--toggle-thumb);
+    border-radius: var(--corner-radius-full);
+    background-color: var(--comp-surface-text);
+    box-shadow: var(--shadow-1);
+    transition: transform var(--transition-fast),
     background-color var(--transition-fast);
 }
 
 .thumbChecked {
-  transform: translateX(var(--toggle-shift));
-  background-color: var(--comp-selection-text);
+    transform: translateX(var(--toggle-shift));
+    background-color: var(--comp-selection-text);
 }
 
 .textGroup {
-  display: grid;
-  gap: var(--gap-half);
-  min-width: 0;
+    display: grid;
+    gap: var(--gap-half);
+    min-width: 0;
 }
 
 .labelText {
-  color: var(--comp-surface-text);
-  line-height: 1.4;
+    color: var(--comp-surface-text);
+    line-height: 1.4;
 }
 
 .descriptionText {
-  color: var(--comp-text-muted);
+    color: var(--comp-text-muted);
 }
 
 .readOnly {
-  cursor: default;
+    cursor: default;
 }
 
 .readOnly .track {
-  background-color: var(--comp-surface);
+    background-color: var(--comp-surface);
 }
 
 .readOnly .trackChecked {
-  background-color: var(--comp-selection-bg);
-  opacity: 0.8;
+    background-color: var(--comp-selection-bg);
+    opacity: 0.8;
 }
 
 .disabled {
-  cursor: not-allowed;
-  opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+    opacity: var(--opacity-disabled);
 }
 
 .disabled .track {
-  background-color: var(--comp-disabled-bg);
-  border-color: var(--comp-disabled-border);
+    background-color: var(--comp-disabled-bg);
+    border-color: var(--comp-disabled-border);
 }
 
 .disabled .trackChecked {
-  background-color: var(--comp-disabled-border);
-  border-color: var(--comp-disabled-border);
+    background-color: var(--comp-disabled-border);
+    border-color: var(--comp-disabled-border);
 }
 
 .disabled .thumb {
-  background-color: var(--comp-disabled-text);
+    background-color: var(--comp-disabled-text);
 }
 
 .disabled .indicatorOn {
-  --comp-text: var(--comp-disabled-text);
+    --comp-text: var(--comp-disabled-text);
 }
 
 .disabled .indicatorOff {
-  --comp-text: var(--comp-disabled-text);
+    --comp-text: var(--comp-disabled-text);
 }
 
 .disabled .onBar {
-  background-color: var(--comp-disabled-text);
+    background-color: var(--comp-disabled-text);
 }
 
 .disabled .offRing {
-  border-color: var(--comp-disabled-text);
+    border-color: var(--comp-disabled-text);
 }
 
 .disabled .labelText,
 .disabled .descriptionText {
-  color: var(--comp-disabled-text);
+    color: var(--comp-disabled-text);
 }

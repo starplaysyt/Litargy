@@ -1,57 +1,57 @@
 .area {
-  position: relative;
-  width: 100%;
-  min-height: 17.6rem;
-  border-radius: var(--corner-radius-2);
-  border: var(--border-width-2) solid var(--comp-border);
-  overflow: hidden;
-  cursor: crosshair;
-  touch-action: none;
-  user-select: none;
-  outline: none;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    position: relative;
+    width: 100%;
+    min-height: 17.6rem;
+    border-radius: var(--corner-radius-2);
+    border: var(--border-width-2) solid var(--comp-border);
+    overflow: hidden;
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+    outline: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .area:focus-visible {
-  border-color: var(--comp-border-focus);
-  box-shadow: var(--shadow-focus);
+    border-color: var(--comp-border-focus);
+    box-shadow: var(--shadow-focus);
 }
 
 .saturationGradient {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to right, #ffffff, rgba(255, 255, 255, 0));
-  pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, #ffffff, rgba(255, 255, 255, 0));
+    pointer-events: none;
 }
 
 .valueGradient {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, #000000, rgba(0, 0, 0, 0));
-  pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #000000, rgba(0, 0, 0, 0));
+    pointer-events: none;
 }
 
 .thumb {
-  position: absolute;
-  width: 1.6rem;
-  height: 1.6rem;
-  border-radius: var(--corner-radius-full);
-  border: 0.2rem solid #ffffff;
-  box-shadow: 0 0 0 0.1rem rgba(0, 0, 0, 0.75), var(--shadow-1);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  transition: box-shadow var(--transition-fast);
+    position: absolute;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: var(--corner-radius-full);
+    border: 0.2rem solid #ffffff;
+    box-shadow: 0 0 0 0.1rem rgba(0, 0, 0, 0.75), var(--shadow-1);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    transition: box-shadow var(--transition-fast);
 }
 
 .area:focus-visible .thumb {
-  box-shadow: 0 0 0 0.1rem rgba(0, 0, 0, 0.75), var(--shadow-focus);
+    box-shadow: 0 0 0 0.1rem rgba(0, 0, 0, 0.75), var(--shadow-focus);
 }
 
 .readOnly {
-  cursor: default;
+    cursor: default;
 }
 
 .disabled {
-  cursor: not-allowed;
-  opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+    opacity: var(--opacity-disabled);
 }

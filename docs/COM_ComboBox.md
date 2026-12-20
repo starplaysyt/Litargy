@@ -1,79 +1,145 @@
 # COM_ComboBox
 
-## 1. Purpose & Responsibility (Single Responsibility)
-`ComboBox` renders a text input paired with an attached ghost trigger `Button` that asynchronously loads options via `onGetData` when opened, handles the 20-second timeout and string/rejected error states, coordinates a portaled `FloatingList`, and manages `isInputAllowed`, `onChange`, and widget-level `onLeave`.
-It does **not** render dropdown item markup directly (delegated to `FloatingList`) or field labels/validation errors (delegated to `InputLabel`).
+## 1. Purpose & Responsibility
+
+`ComboBox<TItem>` renders a text input and a portaled option list backed by Litargy's generic data providers. It
+subscribes to provider snapshots, projects each `TItem` to display text, filters full-array results, forwards string
+searches to paged providers, assigns indices to the currently visible options, and reports both the selected index and
+the original item. Input values are always strings; the component does not replace them with IDs or other item fields.
+
+`FloatingList` owns the option markup, and `useFloating` owns viewport positioning, portal rendering, dismissal and
+available-height measurement. `useComboBoxData` coordinates provider loading, filtering and visible indices. The list
+has a bounded scroll viewport; paged providers load the next page near the bottom.
 
 ## 2. Decomposition Map
-- **`ComboBox` (`ComboBox.tsx` + `ComboBox.module.css`)** — Owns the `.input-control` field box, `<input>`, async `onGetData` lifecycle (`loading` / `error` / `success`, 20s timeout, stale-request cancellation, empty-array auto-close), `openSnapshot` (`initialSelected`), and `onChange`/`onLeave` coordination.
-- **`Button` (`COM_Button`)** — Attached `kind="ghost"`, `size="1"`, `icon="chevron-down"` trigger on the right side of the field; responsible for toggling `FloatingList`.
-- **`FloatingList` (`COM_FloatingList`)** — Portaled via `useFloating` (`SYS_Floating`); displays loading spinner, error message, or selectable items, notifying `ComboBox` via `onSelect`.
 
-## 3. Props & Types (`ComponentProps`)
+- **`ComboBox.tsx`** — Generic public component, text value, selected index, input behavior, callbacks and portal setup.
+- **`useComboBoxData.ts`** — Provider subscription, full-array loading, string-query page loading, filtering and visible
+  index assignment.
+- **`FloatingList` (`COM_FloatingList`)** — Renders loading/error/success states and selectable `{id, label}` entries.
+  ComboBox uses the visible index as the list ID while retaining each original `TItem` in its data hook.
+- **`useFloating` (`SYS_Floating`)** — Positions the portal and constrains the list to the available viewport height.
+- **`Button` (`COM_Button`)** — Attached ghost chevron trigger.
+
+## 3. Props & Types
+
 ```ts
-export type ComboBoxProps = {
-  onGetData: () => Promise<string[] | string>;
+export type ComboBoxDataProvider<TItem> =
+  | ArrayDataProvider<TItem>
+  | FullDataProvider<readonly TItem[]>
+  | PagedDataProvider<TItem, string>;
+
+export type ComboBoxProps<TItem> = {
+  dataProvider: ComboBoxDataProvider<TItem>;
+  getItemText: (item: TItem) => string;
   value?: string;
   defaultValue?: string;
+  selectedIndex?: number;
+  defaultSelectedIndex?: number;
   placeholder?: string;
   isInputAllowed?: boolean;
   variant?: Variant;
   disabled?: boolean;
   readOnly?: boolean;
+  autoFocus?: boolean;
   onChange?: (value: string) => void;
   onLeave?: (value: string) => void;
+  onSelectedIndexChange?: (index: number | undefined) => void;
+  onSelect?: (index: number, item: TItem) => void;
   className?: string;
 };
 ```
-- `onGetData` (required): Async data loader invoked every time the dropdown opens.
-  - Pending -> `FloatingList` `stage="loading"`.
-  - Timeout (`20s`) -> `stage="error"`, `values="Request timed out (20s)"`.
-  - Resolves `string` -> `stage="error"`, `values=<returned string>`.
-  - Rejects -> `stage="error"`, `values=<error message>`.
-  - Resolves `[]` -> closes `FloatingList` immediately.
-  - Resolves non-empty `string[]` -> `stage="success"`, `values=<array>`.
-- `value` / `defaultValue` (optional): Controlled or uncontrolled string value.
-- `placeholder` (optional): Dim placeholder text.
-- `isInputAllowed` (optional, default `true`): Enables freeform typing. When `false`, `<input>` is read-only with hidden text caret (`caret-color: transparent`, `user-select: none`, `cursor: pointer`) and clicking it also toggles `FloatingList`.
-- `variant` (optional, default `"inherit"`): Color variant applied to the field and propagated across the portal to `FloatingList`.
-- `disabled`, `readOnly` (optional): Disables typing and dropdown opening.
-- `onChange` (optional): Called with updated string when typing or selecting an option from `FloatingList`.
-- `onLeave` (optional): Called with current string when focus truly leaves both `ComboBox` and the portaled `FloatingList` (never fires when moving focus between the input, trigger button, and dropdown options).
-- `className` (optional): Extra class name for layout overrides.
 
-## 4. Visual & Styling Contract
-- **CSS Module:** `litargy/src/components/ComboBox/ComboBox.module.css`
-- **Variant variables consumed (`variants.css`):**
-  - `--comp-surface-2`, `--comp-surface`, `--comp-surface-text`, `--comp-text-dim`
-  - `--comp-border`, `--comp-border-hover`, `--comp-border-focus`, `--comp-glow`
-  - `--comp-disabled-bg`, `--comp-disabled-border`, `--comp-disabled-text`
-- **Theme classes & tokens consumed (`theme.css`):**
-  - `.input-control` (`height: var(--size-input)` = `3.6rem`, `border-radius: var(--corner-radius-2)`, `border-width: var(--border-width-2)`)
-  - `--space-1`, `--space-3`, `--font-base`, `--border-glow-width`, `--opacity-disabled`, `--transition-normal`
+- `dataProvider` and `getItemText` are required. `getItemText` receives the original `TItem` and must return the text
+  shown in the list and copied into the input when that item is selected.
+- `dataProvider` accepts an array provider or a full provider whose loaded data is a readonly array, as well as a paged
+  provider with `TQuery = string`. A non-string `PagedDataProvider<TItem, TQuery>` should be adapted outside the
+  component to a string-query provider; the input text is intentionally the query contract.
+- `value` / `defaultValue` are strings only. Typing calls `onChange(string)`. Selecting an item sets the input to
+  `getItemText(item)` and calls `onChange` with that string. The original object is reported separately by `onSelect`.
+  Supplying `value` makes the text controlled; otherwise `defaultValue` initializes internal state.
+- `selectedIndex` / `defaultSelectedIndex` identify an option by its zero-based position in the **currently visible**
+  result list. With a filtered full array, indices are assigned after local filtering. With a paged provider, indices
+  address the accumulated items returned for the active query. They are not stable item IDs across different queries.
+  The index controls list highlighting; provide a corresponding string `value` / `defaultValue` separately when the
+  input should start with that item's display text. A selected filtered query is retained when the list closes and
+  reopens so its index remains aligned; further typing starts a new query. Supplying `selectedIndex` makes the index
+  controlled; explicitly passing `undefined` clears it.
+- Typing clears the selected index and notifies `onSelectedIndexChange(undefined)` when it changes. Selecting an item
+  notifies `onSelectedIndexChange(index)` when needed and calls `onSelect(index, item)`. `onSelect` receives the original
+  provider item, not the `{id, label}` display projection used by `FloatingList`.
+- `onLeave` receives the current string after focus leaves both the input and the portaled list. Moving focus between the
+  field, trigger and list does not count as leaving.
+- `isInputAllowed` defaults to `true`; when `false`, the input is read-only and opens the list when clicked. `disabled`
+  and `readOnly` prevent opening. `variant` defaults to `"inherit"`; `autoFocus` and `className` are optional.
 
-## 5. Compatibility Matrix
-| Context | Behavior | Notes |
-| :--- | :--- | :--- |
-| Inside `InputLabel` | Visually identical in height (`3.6rem`) and styling to `TextInput`, `NumberInput`, and `FormatInput`. | Error state `.variant-danger` propagates across `useFloating` portal into `FloatingList` automatically. |
-| Inside `Modal` / `overflow: hidden` containers | Uses `useFloating` React Portal to `document.body` (`--z-dropdown`). | Dropdown never clips inside scrollable or overflow-hidden parents. |
-| Selection & Dismissal | Selecting an option updates `ComboBox`, closes `FloatingList`, and returns focus to `<input>`. | Clicking outside or pressing `Escape` dismisses `FloatingList`. |
+## 4. Provider Loading, Filtering & Paging
 
-## 6. Usage Examples & Interaction Capabilities
+- An `ArrayDataProvider<TItem>` exposes its array immediately. A `FullDataProvider<readonly TItem[]>` is loaded when
+  the list opens; its snapshot supplies loading and error states. Full-array results are filtered locally by a
+  case-insensitive display-text prefix while the user types.
+- A `PagedDataProvider<TItem, string>` receives the current input string in `load(query)` when the list opens and each
+  time the query changes. The provider is responsible for returning the results for that query. ComboBox displays its
+  accumulated items without applying a second local filter. Near the bottom of the scroll viewport, ComboBox calls
+  `loadMore()`; the list shows a loading indicator while the next page is pending and preserves existing items if that
+  page fails.
+- Provider errors are displayed in the list. A successful empty result shows `No options available`; an empty filtered
+  full-array result shows `No matching options`.
+- Keep provider instances stable for their intended lifetime. `useArrayDataProvider(items)` is useful for parent-owned
+  arrays; use `createFullDataProvider` or `createPagedDataProvider` for lazy or cursor-paged sources. Paged query-key
+  caching and refresh behavior follow `SYS_DataProviders`.
+
+## 5. Visual & Interaction Contract
+
+- **CSS Module:** `litargy/src/components/ComboBox/ComboBox.module.css`; list styles live in
+  `litargy/src/components/FloatingList/FloatingList.module.css`.
+- The floating list has a `24rem` maximum height and is further clamped to the available space above or below the
+  anchor. Long full or paged results scroll inside the list instead of expanding the page.
+- The input exposes `role="combobox"` and `aria-expanded`; options use `role="option"` and report selection through
+  `aria-selected`. Selecting closes the list and returns focus to the input. Escape or an outside pointer press dismisses
+  the portal through `useFloating`.
+- The portal inherits the nearest `.variant-*` class from the anchor and uses modal-aware z-index positioning.
+
+## 6. Usage Example
+
 ```tsx
-import { ComboBox, InputLabel } from "litargy";
+import {useMemo, useState} from "react";
+import {ComboBox, createPagedDataProvider, type PagedDataProvider} from "litargy";
 
-<InputLabel label="Region" tag="required" error={regionError}>
-  <ComboBox
-    value={region}
-    isInputAllowed={false}
-    placeholder="Select region"
-    onGetData={async () => ["us-east-1", "eu-central-1", "ap-southeast-1"]}
-    onChange={setRegion}
-    onLeave={(val) => setRegionError(val ? undefined : "Region is required")}
-  />
-</InputLabel>
+type Role = { id: number; name: string };
+
+function RolePicker() {
+  const roles: PagedDataProvider<Role, string> = useMemo(() => createPagedDataProvider<Role, string, number>({
+    pageSize: 25,
+    getQueryKey: (query) => query.trim().toLowerCase(),
+    fetchPage: async ({query, cursor, limit}) => {
+      const page = await searchRoles(query, cursor, limit);
+      return {items: page.items, nextCursor: page.nextCursor, total: page.total};
+    }
+  }), []);
+  const [value, setValue] = useState("");
+  const [selectedIndex, setSelectedIndex] = useState<number>();
+
+  return <ComboBox<Role>
+    dataProvider={roles}
+    getItemText={(role) => role.name}
+    value={value}
+    selectedIndex={selectedIndex}
+    onChange={setValue}
+    onSelectedIndexChange={setSelectedIndex}
+    onSelect={(index, role) => console.log("visible index", index, "original role", role)}
+  />;
+}
 ```
 
-## 7. Dependencies
-- **External:** `react`, `react-dom`, `clsx`.
-- **Internal Litargy:** `Button` (`COM_Button`), `FloatingList` (`COM_FloatingList`), `useFloating` (`SYS_Floating`), `Variant` (`src/types/variant.ts`), `styles/theme.css`, `styles/variants.css`, `dist/style.css`.
+For a simple full array, wrap a stable array with `useArrayDataProvider(items)` and pass it as `dataProvider`. When the
+item is selected, `value` remains the display string while `onSelect` receives the full typed item.
+
+## 7. Compatibility & Dependencies
+
+The old string/object dispatch API (`StringComboBox`, `OptionComboBox`, `optionsMode`, and `onGetData`) has been
+replaced. Migrate callers to a provider, a required `getItemText`, string-valued `value`/`onChange`, and `onSelect(index,
+item)` where selected objects are needed.
+
+External dependencies are React, `clsx` and the existing React DOM portal support. Internal dependencies are `Button`,
+`FloatingList`, `useComboBoxData`, `useFloating`, `Variant`, theme styles and the shared Data Provider system.
