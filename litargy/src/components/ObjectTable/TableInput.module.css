@@ -1,6 +1,4 @@
 .field {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     width: 100%;
     min-width: 0;
@@ -9,6 +7,9 @@
     border: 0;
     background: transparent;
     color: var(--comp-surface-text);
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
 }
 
 .input {
