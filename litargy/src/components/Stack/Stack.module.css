@@ -86,3 +86,35 @@
 .gap-6 {
     gap: var(--space-6);
 }
+
+.fullHeight {
+    height: 100%;
+}
+
+.padding-half {
+    padding: var(--space-half);
+}
+
+.padding-1 {
+    padding: var(--space-1);
+}
+
+.padding-2 {
+    padding: var(--space-2);
+}
+
+.padding-3 {
+    padding: var(--space-3);
+}
+
+.padding-4 {
+    padding: var(--space-4);
+}
+
+.padding-5 {
+    padding: var(--space-5);
+}
+
+.padding-6 {
+    padding: var(--space-6);
+}

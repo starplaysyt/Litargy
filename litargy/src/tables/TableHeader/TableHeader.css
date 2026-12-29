@@ -1,0 +1,31 @@
+.tableHeader {
+    display: grid;
+    grid-auto-columns: var(--row-template);
+    grid-auto-flow: column;
+    align-items: center;
+
+    /* cell */
+    > div {
+        display: grid;
+        grid-auto-flow: column;
+        align-items: center;
+        justify-content: space-between;
+
+        height: 100%;
+        padding: 0.5rem 0.8rem;
+        align-content: center;
+        background: #141419;
+        border: var(--border-width-2) solid var(--comp-border);
+        width: 100%;
+
+        > span {
+            font-weight: 1000;
+        }
+    }
+}
+
+.tableHeader.sticky {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}

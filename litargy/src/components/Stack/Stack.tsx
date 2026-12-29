@@ -13,8 +13,10 @@ export type StackProps = {
     gap?: SpaceToken;
     align?: LayoutAlign;
     justify?: StackJustify;
+    padding?: SpaceToken | "half";
     wrap?: boolean;
     fullWidth?: boolean;
+    fullHeight?: boolean;
     as?: StackTag;
     className?: string;
 };
@@ -26,6 +28,8 @@ export const Stack = ({
                           gap = "3",
                           align = "stretch",
                           justify = "start",
+                          padding = "3",
+                          fullHeight = false,
                           wrap = false,
                           fullWidth = false,
                           as = "div",
@@ -41,6 +45,8 @@ export const Stack = ({
                 styles[`gap-${gap}`],
                 styles[`align-${align}`],
                 styles[`justify-${justify}`],
+                styles[`padding-${padding}`],
+                fullHeight && styles.fullHeight,
                 wrap && styles.wrap,
                 fullWidth && styles.fullWidth,
                 className

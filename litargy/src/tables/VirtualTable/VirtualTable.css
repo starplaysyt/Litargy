@@ -1,0 +1,26 @@
+.virtualTable {
+    height: 100%;
+
+    --row-template: auto;
+    border: var(--border-width-2) solid var(--comp-border);
+    border-radius: var(--corner-radius-1);
+    overflow-y: auto;
+    position: relative;
+
+    .virtualContainer {
+        width: 100%;
+        position: relative;
+        pointer-events: none;
+
+        > div {
+            pointer-events: auto;
+
+            > div {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+            }
+        }
+    }
+}

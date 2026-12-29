@@ -17,7 +17,12 @@
     "declaration": true,
     "outDir": "dist",
     "noUnusedLocals": true,
-    "noUnusedParameters": true
+    "noUnusedParameters": true,
+    "baseUrl": ".",
+    "paths": {
+      "@litargy": ["./src"],
+      "@litargy/*": ["./src/*"]
+    }
   },
   "include": [
     "src"

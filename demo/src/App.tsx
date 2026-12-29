@@ -44,6 +44,7 @@ import {ToolBarPage} from "./pages/ToolBarPage";
 import {TypographyPage} from "./pages/TypographyPage";
 import {WorkspacePage} from "./pages/WorkspacePage";
 import type {ReactNode} from "react";
+import {VirtualTablePage} from "./pages/VirtualTablePage.tsx";
 
 const withScrollPage = (node: ReactNode) => (
     <ScrollableContainer padding="5">
@@ -432,7 +433,16 @@ const initialNavigationNodes: NavigationRouteNode[] = defineNavigation([
         group: "Primitives",
         placement: "both",
         element: withScrollPage(<TokensPage/>)
-    }
+    },
+    {
+        id: "VirtualTable",
+        label: "VirtualTable",
+        to: "/virtualTable",
+        icon: "menu",
+        group: "Structure",
+        placement: "both",
+        element: <VirtualTablePage/>
+    },
 ]);
 
 const presetButtons: { id: LayoutPreset; label: string }[] = [

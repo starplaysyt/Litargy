@@ -1,0 +1,45 @@
+.tableRow {
+    display: grid;
+    grid-auto-columns: var(--row-template);
+    grid-auto-flow: column;
+    align-items: center;
+
+    /* table row */
+    > div {
+        height: 100%;
+        padding: 0 0.8rem;
+        align-content: center;
+        background: #141419;
+        border: var(--border-width-2) solid var(--comp-border);
+        width: 100%;
+
+        /* table text */
+        > span {
+            user-select: none;
+        }
+
+        > input {
+            background: transparent;
+            border: none;
+            width: 100%;
+            padding-left: 0;
+
+            &:focus {
+                outline: none;
+                padding-left: 0;
+            }
+        }
+
+
+        /*!* table cell *!*/
+        /*> div {*/
+        /*    text-overflow: ellipsis;*/
+        /*    align-content: start;*/
+        /*    text-align: start;*/
+
+        /*    overflow-wrap: break-word;*/
+
+
+        /*}*/
+    }
+}
