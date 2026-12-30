@@ -12,6 +12,7 @@ export type TableRowProps<TData extends { id: string | number }> = {
     headerConfiguration?: VirtualTableHeaderConfig[] | undefined,
     className?: string,
     width?: number,
+    showIndex?: boolean
 }
 
 export const TableRow = <TData extends { id: string | number; }>(
@@ -22,6 +23,7 @@ export const TableRow = <TData extends { id: string | number; }>(
         style,
         className,
         headerConfiguration = undefined,
+        showIndex = true,
     }: TableRowProps<TData>
 ) => {
     const record = useSyncExternalStore((listener) => dataStorage.subscribeRow(id, listener),
@@ -41,6 +43,11 @@ export const TableRow = <TData extends { id: string | number; }>(
 
     return (
         <div key={keyValue} style={style} className={clsx("tableRow", className)}>
+            {showIndex &&
+                <div>
+                    <span>{id}</span>
+                </div>
+            }
             {Object.entries(record ? record : "nothing").map(([prop, propValue], index) => {
                 const currentConfig = headerConfiguration?.at(index);
                 if (currentConfig?.hidden === true) return;

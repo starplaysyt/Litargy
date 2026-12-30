@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import type {AriaAttributes, MouseEventHandler} from "react";
+import {AriaAttributes, MouseEventHandler, RefObject, useEffect, useRef} from "react";
 import type {ComponentKind} from "../../types/kind";
 import type {Variant} from "../../types/variant";
 import {Icon} from "../Icon/Icon";
@@ -23,6 +23,7 @@ export type ButtonProps = {
     title?: string;
     ariaCurrent?: AriaAttributes["aria-current"];
     onClick?: MouseEventHandler<HTMLButtonElement>;
+    getRef?: (element: RefObject<HTMLButtonElement | null>) => void;
     className?: string;
 };
 
@@ -46,13 +47,18 @@ export const Button = ({
                            title,
                            ariaCurrent,
                            onClick,
-                           className
+                           className,
+                           getRef = () => {},
                        }: ButtonProps) => {
     const hasText = text !== undefined && text !== "";
     const hasMedia = loading || Boolean(icon);
+    const buttonRef = useRef<HTMLButtonElement>(null);
+
+    useEffect(() => getRef(buttonRef));
 
     return (
         <button
+            ref={buttonRef}
             type={type}
             disabled={disabled || loading}
             aria-busy={loading || undefined}

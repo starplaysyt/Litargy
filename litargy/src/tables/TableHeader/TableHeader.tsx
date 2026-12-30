@@ -4,12 +4,17 @@ import clsx from "clsx";
 
 export type TableHeaderProps = {
     headers: VirtualTableHeaderConfig[],
-    sticky?: boolean | undefined
+    sticky?: boolean | undefined,
+    showId?: boolean
 }
 
-export const TableHeader = ({headers, sticky}: TableHeaderProps) => {
+export const TableHeader = ({headers, sticky,
+                            showId = true}: TableHeaderProps) => {
     return (
         <div className={clsx("tableHeader", {"sticky": sticky})}>
+            {showId && <div>
+                <span>№</span>
+            </div>}
             {headers.map((header, index) => {
                 if (header.hidden) return;
                 return (

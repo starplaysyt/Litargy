@@ -18,6 +18,8 @@ export type ObjectTablePresetProps<T extends Record<string, unknown>> = Omit<
     emptyText?: string;
     loadingText?: string;
     showPageSize?: boolean;
+
+    showFooter?: boolean;
 };
 
 /** Predefined paginated table with optional summary header and full pagination footer. */
@@ -29,6 +31,7 @@ export const PaginatedTable = <T extends Record<string, unknown>>({
                                                                       emptyText,
                                                                       loadingText,
                                                                       showPageSize = true,
+                                                                      showFooter = true,
                                                                       ...tableProps
                                                                   }: ObjectTablePresetProps<T>) => {
     return (
@@ -42,11 +45,11 @@ export const PaginatedTable = <T extends Record<string, unknown>>({
                 />
             )}
             <ObjectTableBody emptyText={emptyText} loadingText={loadingText}/>
-            <ObjectTableFooter
+            {showFooter && <ObjectTableFooter
                 variant="pagination"
                 showPageSize={showPageSize}
                 actions={footerActions}
-            />
+            />}
         </ObjectTable>
     );
 };
@@ -61,6 +64,7 @@ export const SearchableTable = <T extends Record<string, unknown>>({
                                                                        emptyText,
                                                                        loadingText,
                                                                        showPageSize = true,
+                                                                       showFooter = true,
                                                                        ...tableProps
                                                                    }: ObjectTablePresetProps<T>) => {
     return (
@@ -73,11 +77,11 @@ export const SearchableTable = <T extends Record<string, unknown>>({
                 actions={headerActions}
             />
             <ObjectTableBody emptyText={emptyText} loadingText={loadingText}/>
-            <ObjectTableFooter
+            {showFooter && <ObjectTableFooter
                 variant="pagination"
                 showPageSize={showPageSize}
                 actions={footerActions}
-            />
+            />}
         </ObjectTable>
     );
 };
@@ -89,6 +93,7 @@ export const SimpleListTable = <T extends Record<string, unknown>>({
                                                                        footerActions,
                                                                        emptyText,
                                                                        loadingText,
+                                                                       showFooter = true,
                                                                        ...tableProps
                                                                    }: ObjectTablePresetProps<T>) => {
     return (
@@ -101,7 +106,7 @@ export const SimpleListTable = <T extends Record<string, unknown>>({
                 />
             )}
             <ObjectTableBody emptyText={emptyText} loadingText={loadingText}/>
-            <ObjectTableFooter variant="status" actions={footerActions}/>
+            {showFooter && <ObjectTableFooter variant="status" actions={footerActions}/>}
         </ObjectTable>
     );
 };
