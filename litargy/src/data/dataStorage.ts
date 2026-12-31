@@ -9,7 +9,23 @@ export class DataStorage<TData extends { id: number | string }> {
     private listeners: Map<TData['id'], Set<Listener>> = new Map<TData['id'], Set<Listener>>();
     private globalListeners: Set<Listener> = new Set<Listener>();
 
-    constructor(initialData: TData[] = []) {
+    private onPost: (newData : TData) => void = () => {};
+    private onPut: (data: TData) => void = () => {};
+    private onPatch: (id: TData['id'], field: string, value: any) => void = () => {};
+    private onDelete: (id: TData['id']) => void = () => {};
+
+    constructor(initialData: TData[] = [],
+                onPost?: (newData : TData) => void,
+                onPut?: (data: TData) => void,
+                onPatch?: (id: TData['id'], field: string, value: any) => void,
+                onDelete?: (id: TData['id']) => void,
+                ) {
+
+        this.onPost = onPost ? onPost : this.onPost;
+        this.onPut = onPut ? onPut : this.onPut;
+        this.onPatch = onPatch ? onPatch : this.onPatch;
+        this.onDelete = onDelete ? onDelete : this.onDelete;
+
         this.dataIds = initialData.map((e) => {
             this.data.set(e.id, e);
             return e.id;
@@ -23,6 +39,8 @@ export class DataStorage<TData extends { id: number | string }> {
 
         this.dataIds = [...this.dataIds, newData.id];
         this.data.set(newData.id, { ...newData });
+        this.onPost(newData);
+
         this.emitGlobalChange();
     };
 
@@ -32,6 +50,7 @@ export class DataStorage<TData extends { id: number | string }> {
         this.dataIds = this.dataIds.filter((e) => e !== id);
         this.data.delete(id);
         this.listeners.delete(id);
+        this.onDelete(id);
 
         this.emitGlobalChange();
     };
@@ -45,6 +64,7 @@ export class DataStorage<TData extends { id: number | string }> {
 
         const updatedData: TData = { ...data };
         this.data.set(updatedData.id, updatedData);
+        this.onPut(updatedData);
 
         this.emitRowChange(data.id);
     };
@@ -55,6 +75,8 @@ export class DataStorage<TData extends { id: number | string }> {
         // @ts-ignore
         updatedData[fieldName] = value;
         this.data.set(id, updatedData);
+        this.onPatch(id, fieldName, value);
+
         this.emitRowChange(id)
     }
 
@@ -64,6 +86,7 @@ export class DataStorage<TData extends { id: number | string }> {
         const updatedData: TData = { ...data };
         updatedData.id = id;
         this.data.set(id, updatedData);
+        this.onPut(updatedData);
 
         this.emitRowChange(data.id);
     }

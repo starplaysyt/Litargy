@@ -318,3 +318,4 @@ export {KeyListener} from "./components/KeyListener/KeyListener";
 export type {KeyListenerProps} from "./components/KeyListener/KeyListener";
 export {StagedModal} from "./components/StagedModal/StagedModal";
 export type {StagedModalProps, StagedModalStage} from "./components/StagedModal/StagedModal";
+export {DataStorage} from "./data/dataStorage";
