@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import {useState, type CSSProperties, type UIEventHandler} from "react";
+import {type CSSProperties, type UIEventHandler, useState} from "react";
 import type {Variant} from "../../types/variant";
 import {Icon} from "../Icon/Icon";
 import styles from "./FloatingList.module.css";
@@ -45,7 +45,8 @@ export const FloatingList = (props: FloatingListProps) => {
                                                                            className={clsx(styles.spinner, "spinner-size-2")}/>
             </div>}
             {stage === "error" && <div role="alert" className={clsx("variant-danger", "font-small", styles.errorBox)}>
-                <Icon icon="error" size="1"/><span>{typeof values === "string" ? values : typeof values[0] === "string" ? values[0] : "Failed to load options"}</span>
+                <Icon icon="error"
+                      size="1"/><span>{typeof values === "string" ? values : typeof values[0] === "string" ? values[0] : "Failed to load options"}</span>
             </div>}
             {stage === "success" && Array.isArray(values) && values.length === 0 && emptyText &&
                 <div className={clsx(styles.stateBox, "font-small")}>{emptyText}</div>}
@@ -65,7 +66,7 @@ export const FloatingList = (props: FloatingListProps) => {
             })}
             {stage === "success" && props.isLoadingMore &&
                 <div className={styles.stateBox}><span aria-label="Loading more"
-                                                        className={clsx(styles.spinner, "spinner-size-2")}/></div>}
+                                                       className={clsx(styles.spinner, "spinner-size-2")}/></div>}
             {stage === "success" && props.loadMoreError &&
                 <div role="alert" className={clsx("variant-danger", "font-small", styles.errorBox)}>
                     <Icon icon="error" size="1"/><span>{props.loadMoreError}</span>

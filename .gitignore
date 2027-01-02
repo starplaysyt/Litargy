@@ -5,3 +5,6 @@ dist
 .DS_Store
 *.local
 /.idea
+/litargy/src/index.ts
+.vite/
+*.tgz

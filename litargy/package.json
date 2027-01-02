@@ -1,6 +1,6 @@
 {
   "name": "litargy",
-  "version": "0.1.4-0010",
+  "version": "0.1.4-0060",
   "private": true,
   "type": "module",
   "main": "./dist/litargy.cjs",
@@ -19,6 +19,8 @@
     "dist"
   ],
   "scripts": {
+    "generate:index": "node generate-index.mjs",
+    "prebuild": "npm run generate:index",
     "build": "vite build",
     "typecheck": "tsc --noEmit"
   },
@@ -37,6 +39,7 @@
     "@types/react-dom": "^19.3.0",
     "@typescript/native": "npm:typescript@^7.1.2",
     "@vitejs/plugin-react": "^6.4.0",
+    "ctix": "^2.8.2",
     "eslint": "^10.17.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

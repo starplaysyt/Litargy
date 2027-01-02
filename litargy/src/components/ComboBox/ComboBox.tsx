@@ -7,10 +7,11 @@ import {FloatingList, type FloatingListOption} from "../FloatingList/FloatingLis
 import {useComboBoxData} from "./useComboBoxData";
 import type {ComboBoxDataProvider, ComboBoxIndexedItem} from "./useComboBoxData";
 import styles from "./ComboBox.module.css";
+import {DataStorage} from "@litargy/data/dataStorage";
 
 /** Props for a generic, provider-backed ComboBox. */
-export type ComboBoxProps<TItem> = {
-    dataProvider: ComboBoxDataProvider<TItem>;
+export type ComboBoxProps<TItem extends { id: string | number; }> = {
+    dataProvider: DataStorage<TItem>;
     /** Returns the text used for both the option label and the selected input value. */
     getItemText: (item: TItem) => string;
     /** Text currently displayed by the input. This value is always a string. */
@@ -37,7 +38,7 @@ export type {ComboBoxDataProvider, ComboBoxIndexedItem};
 const hasOwn = (object: object, key: PropertyKey) => Object.prototype.hasOwnProperty.call(object, key);
 
 /** Renders an input backed by a full-array or string-query paged data provider. */
-export const ComboBox = <TItem,>(props: ComboBoxProps<TItem>) => {
+export const ComboBox = <TItem extends { id: string | number; },>(props: ComboBoxProps<TItem>) => {
     const {
         dataProvider,
         getItemText,
